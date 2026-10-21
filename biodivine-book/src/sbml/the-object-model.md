@@ -1,30 +1,692 @@
 # The object model
 
-An SBML document is a tree of elements, and this library gives that tree a *type*: every element of
-the specification has a Rust type, every type has the accessors of the specification's class, and
-the inheritance of the specification is the inheritance of the types. This chapter is the tour of
-that model; the [Getting started](getting-started.md) chapter shows it in use.
+You opened a model file and you need one thing out of it: the initial concentration of a species, the
+value of a parameter, the rate law of a reaction, or the list of everything a compartment holds.
+This chapter is the tour of what a model is made of, one kind of object at a time, so that you can
+stop at the kind you need. Each stop is a real region of a runnable example, shown in both languages.
 
-## Thin wrappers over elements
+## The document this chapter reads
 
-A value of the object model is a *thin wrapper*: it holds the XML element (a cheap handle, not a
-copy of the tree) and nothing else. `Species` is an element with species accessors; `Reaction` is an
-element with reaction accessors. Two consequences follow, and both matter:
+The tour uses one model throughout, small enough to read in a minute and complete enough to have one
+of every kind of object in the core language. It is a single enzyme-catalysed reaction, with the
+rate constant set by a rule, the product's starting value set by an initial assignment, and one
+constraint, one event and one unit definition of its own.
 
-* **A value is cheap to copy**, and copying it does not copy the document: two handles to the same
-  element see each other's edits.
-* **A value is valid as long as its document is**, which is why the library never hands out a value
-  that points into a document that was thrown away.
+::::{tab-set}
+:::{tab-item} Rust
+:sync: rust
+```{literalinclude} ../../examples/sbml/object_model.rs
+:language: rust
+:start-after: ANCHOR: document
+:end-before: ANCHOR_END: document
+:dedent:
+```
+:::
+:::{tab-item} Python
+:sync: python
+```{literalinclude} ../../examples/sbml/object_model.py
+:language: python
+:start-after: ANCHOR: document
+:end-before: ANCHOR_END: document
+:dedent:
+```
+:::
+::::
 
-The inheritance of the specification is a trait hierarchy: every object is an `SBase` (an
-identifier, a name, notes, annotations, the MathML of the object), some are `Reaction`s, some are
-`FunctionDefinition`s. A cast goes down the hierarchy (`AbstractRule` to `AlgebraicRule`) and an
-upcast goes up it (`Species` to its supertype), and both are checked: a cast that does not hold
-returns `None` rather than a value that lies about its type.
+The rest of the chapter starts at the part every object shares, and then goes through the kinds in
+the order a model uses them. The [reference section](#reference-the-elements-of-the-core-language)
+at the end of the chapter lists the elements and the required attributes that the tour does not
+reach.
 
-A reaction is the clearest example of the hierarchy: it is an `SBase` (an identifier, a name,
-notes), it *contains* species references, a kinetic law and modifiers, and the specification draws
-both the composition and the inheritance.
+## What every object shares
+
+Every class of the specification inherits from one class, `SBase`, and so every object of a document
+answers the same accessors: an identifier, a name, a document-wide `metaid`, an ontology term, the
+`notes` and the `annotation`. The class diagram below is the specification's drawing of that base
+class; what matters for a reader is the difference between the two identifiers and the fact that the
+last two members are opaque.
+
+<!-- diagram: uml-sbase.svg -->
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   version="1.1"
+   viewBox="43 24 411 232"
+   width="411pt"
+   height="232pt"
+   id="svg2"
+   inkscape:version="0.91 r13725"
+   sodipodi:docname="sbase-uml.svg">
+  <sodipodi:namedview
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1"
+     objecttolerance="10"
+     gridtolerance="10"
+     guidetolerance="10"
+     inkscape:pageopacity="0"
+     inkscape:pageshadow="2"
+     inkscape:window-width="1421"
+     inkscape:window-height="895"
+     id="namedview133"
+     showgrid="false"
+     inkscape:zoom="1.6956799"
+     inkscape:cx="213.01871"
+     inkscape:cy="145"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="g41" />
+  <metadata
+     id="metadata4">
+    <dc:date>2014-05-30 18:22Z</dc:date>
+    <!-- Produced by OmniGraffle Professional 5.4.4 -->
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <defs
+     id="defs6">
+    <font-face
+       font-family="Helvetica"
+       font-size="10"
+       units-per-em="1000"
+       underline-position="-75.683594"
+       underline-thickness="49.316406"
+       slope="-1200"
+       x-height="539.55078"
+       cap-height="719.72656"
+       ascent="770.01953"
+       descent="-229.98047"
+       font-style="italic"
+       font-weight="bold"
+       id="font-face8">
+      <font-face-src
+         id="font-face-src10">
+        <font-face-name
+           name="Helvetica-BoldOblique"
+           id="font-face-name12" />
+      </font-face-src>
+    </font-face>
+    <font-face
+       font-family="Helvetica"
+       font-size="10"
+       units-per-em="1000"
+       underline-position="-75.683594"
+       underline-thickness="49.316406"
+       slope="0"
+       x-height="522.94922"
+       cap-height="717.28516"
+       ascent="770.01953"
+       descent="-229.98047"
+       font-weight="500"
+       id="font-face14">
+      <font-face-src
+         id="font-face-src16">
+        <font-face-name
+           name="Helvetica"
+           id="font-face-name18" />
+      </font-face-src>
+    </font-face>
+    <font-face
+       font-family="Helvetica"
+       font-size="10"
+       units-per-em="1000"
+       underline-position="-75.683594"
+       underline-thickness="49.316406"
+       slope="0"
+       x-height="532.22656"
+       cap-height="719.72656"
+       ascent="770.01953"
+       descent="-229.98047"
+       font-weight="bold"
+       id="font-face20">
+      <font-face-src
+         id="font-face-src22">
+        <font-face-name
+           name="Helvetica-Bold"
+           id="font-face-name24" />
+      </font-face-src>
+    </font-face>
+    <font-face
+       font-family="Helvetica"
+       font-size="10"
+       units-per-em="1000"
+       underline-position="-75.683594"
+       underline-thickness="49.316406"
+       slope="-1200"
+       x-height="522.94922"
+       cap-height="717.28516"
+       ascent="770.01953"
+       descent="-229.98047"
+       font-style="italic"
+       font-weight="500"
+       id="font-face26">
+      <font-face-src
+         id="font-face-src28">
+        <font-face-name
+           name="Helvetica-Oblique"
+           id="font-face-name30" />
+      </font-face-src>
+    </font-face>
+    <marker
+       orient="auto"
+       overflow="visible"
+       markerUnits="strokeWidth"
+       id="FilledDiamond_Marker"
+       viewBox="-17 -7 18 14"
+       markerWidth="18"
+       markerHeight="14"
+       color="black">
+      <g
+         id="g33">
+        <path
+           d="M -16 0 L -8 6 L 0 0 L -8 -6 Z"
+           fill="currentColor"
+           stroke="currentColor"
+           stroke-width="1"
+           id="path35" />
+      </g>
+    </marker>
+  </defs>
+  <g
+     stroke="none"
+     stroke-opacity="1"
+     stroke-dasharray="none"
+     fill="none"
+     fill-opacity="1"
+     id="g37">
+    <title
+       id="title39">Canvas 1</title>
+    <g
+       id="g41">
+      <title
+         id="title43">Layer 1</title>
+      <rect
+         x="46"
+         y="26.499996"
+         width="177.333"
+         height="73.833504"
+         fill="white"
+         id="rect45" />
+      <rect
+         x="46"
+         y="26.499996"
+         width="177.333"
+         height="73.833504"
+         stroke="black"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         stroke-width=".5"
+         id="rect47" />
+      <text
+         transform="translate(119.167 29.461877)"
+         fill="black"
+         id="text49"
+         style="-inkscape-font-specification:Arial Bold Oblique;font-family:Arial;font-weight:bold;font-style:oblique;font-stretch:normal;font-variant:normal">
+        <tspan
+           font-family="Helvetica"
+           font-size="10"
+           font-style="italic"
+           font-weight="bold"
+           x=".21191406"
+           y="10"
+           textLength="30.576172"
+           id="tspan51"
+           style="-inkscape-font-specification:Arial Bold Oblique;font-family:Arial;font-weight:bold;font-style:oblique;font-stretch:normal;font-variant:normal">SBase</tspan>
+      </text>
+      <line
+         x1="46.3333"
+         y1="44.614783"
+         x2="223.333"
+         y2="44.614783"
+         stroke="black"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         stroke-width=".5"
+         id="line53" />
+      <text
+         transform="translate(51.3333 47.73268)"
+         fill="maroon"
+         id="text55"
+         style="fill:#000000;fill-opacity:1;">
+        <tspan
+           font-family="Helvetica"
+           font-size="10"
+           font-weight="500"
+           fill="maroon"
+           x="0"
+           y="10"
+           textLength="110.234375"
+           id="tspan57"
+           style="fill:#000000;fill-opacity:1;">id: SId  { use=&quot;optional&quot; }</tspan>
+        <tspan
+           font-family="Helvetica"
+           font-size="10"
+           font-weight="500"
+           fill="maroon"
+           x="0"
+           y="22"
+           textLength="136.90918"
+           id="tspan59"
+           style="fill:#000000;fill-opacity:1;">name: string  { use=&quot;optional&quot; }</tspan>
+        <tspan
+           font-family="Helvetica"
+           font-size="10"
+           font-weight="500"
+           fill="black"
+           x="0"
+           y="34"
+           textLength="127.456055"
+           id="tspan61"
+           style="fill:#000000;fill-opacity:1;">metaid: ID  { use=&quot;optional&quot; }</tspan>
+        <tspan
+           font-family="Helvetica"
+           font-size="10"
+           font-weight="500"
+           fill="black"
+           x="0"
+           y="46"
+           textLength="22.231445"
+           id="tspan63"
+           style="fill:#000000;fill-opacity:1;">sboT</tspan>
+        <tspan
+           font-family="Helvetica"
+           font-size="10"
+           font-weight="500"
+           fill="black"
+           x="21.123047"
+           y="46"
+           textLength="50.004883"
+           id="tspan65"
+           style="fill:#000000;fill-opacity:1;">erm: SBOT</tspan>
+        <tspan
+           font-family="Helvetica"
+           font-size="10"
+           font-weight="500"
+           fill="black"
+           x="70.01953"
+           y="46"
+           textLength="99.106445"
+           id="tspan67"
+           style="fill:#000000;fill-opacity:1;">erm  { use=&quot;optional&quot; }</tspan>
+      </text>
+      <rect
+         x="192"
+         y="121"
+         width="259.5"
+         height="62.5"
+         fill="white"
+         id="rect69" />
+      <rect
+         x="192"
+         y="121"
+         width="259.5"
+         height="62.5"
+         stroke="black"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         stroke-width=".5"
+         id="rect71" />
+      <text
+         transform="translate(307.75 124.667)"
+         fill="black"
+         id="text73"
+         style="-inkscape-font-specification:Arial Bold;font-family:Arial;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal">
+        <tspan
+           font-family="Helvetica"
+           font-size="10"
+           font-weight="bold"
+           x=".10839844"
+           y="10"
+           textLength="27.783203"
+           id="tspan75"
+           style="-inkscape-font-specification:Arial Bold;font-family:Arial;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal">Notes</tspan>
+      </text>
+      <line
+         x1="192.166"
+         y1="138.833"
+         x2="451.333"
+         y2="138.833"
+         stroke="black"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         stroke-width=".5"
+         id="line77" />
+      <text
+         transform="translate(197.25 142.833)"
+         fill="black"
+         id="text79">
+        <tspan
+           font-family="Helvetica"
+           font-size="10"
+           font-weight="500"
+           x="0"
+           y="10"
+           textLength="118.027344"
+           id="tspan81">xmlns: string  { &quot;http://www</tspan>
+        <tspan
+           font-family="Helvetica"
+           font-size="10"
+           font-weight="500"
+           x="117.48047"
+           y="10"
+           textLength="94.155273"
+           id="tspan83">.w3.org/1999/xhtml&quot; }</tspan>
+        <tspan
+           font-family="Helvetica"
+           font-size="10"
+           font-style="italic"
+           font-weight="500"
+           x="0"
+           y="22"
+           textLength="6.118164"
+           id="tspan85">{ </tspan>
+        <tspan
+           font-family="Helvetica"
+           font-size="10"
+           font-style="italic"
+           font-weight="500"
+           x="5.571289"
+           y="22"
+           textLength="236.75293"
+           id="tspan87">Almost any well-formed content permitted in XHTML, </tspan>
+        <tspan
+           font-family="Helvetica"
+           font-size="10"
+           font-style="italic"
+           font-weight="500"
+           x="0"
+           y="34"
+           textLength="170.07812"
+           id="tspan89">subject to a few restrictions; see text. }</tspan>
+      </text>
+      <rect
+         x="192"
+         y="201"
+         width="259.5"
+         height="52.3333"
+         fill="white"
+         id="rect91" />
+      <rect
+         x="192"
+         y="201"
+         width="259.5"
+         height="52.3333"
+         stroke="black"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         stroke-width=".5"
+         id="rect93" />
+      <text
+         transform="translate(295.25 204.667)"
+         fill="black"
+         id="text95"
+         style="-inkscape-font-specification:Arial Bold;font-family:Arial;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal">
+        <tspan
+           font-family="Helvetica"
+           font-size="10"
+           font-weight="bold"
+           x=".11816406"
+           y="10"
+           textLength="52.763672"
+           id="tspan97"
+           style="-inkscape-font-specification:Arial Bold;font-family:Arial;font-weight:bold;font-style:normal;font-stretch:normal;font-variant:normal">Annotation</tspan>
+      </text>
+      <line
+         x1="192.166"
+         y1="218.833"
+         x2="451.333"
+         y2="218.833"
+         stroke="black"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         stroke-width=".5"
+         id="line99" />
+      <text
+         transform="translate(197.25 222.833)"
+         fill="black"
+         id="text101">
+        <tspan
+           font-family="Helvetica"
+           font-size="10"
+           font-weight="500"
+           x="0"
+           y="10"
+           textLength="6.118164"
+           id="tspan103">{ </tspan>
+        <tspan
+           font-family="Helvetica"
+           font-size="10"
+           font-style="italic"
+           font-weight="500"
+           x="6.118164"
+           y="10"
+           textLength="95.029297"
+           id="tspan105">Any well-formed XML</tspan>
+        <tspan
+           font-family="Helvetica"
+           font-size="10"
+           font-style="italic"
+           font-weight="500"
+           x="100.78125"
+           y="10"
+           textLength="146.20117"
+           id="tspan107"> content, and with each top-level </tspan>
+        <tspan
+           font-family="Helvetica"
+           font-size="10"
+           font-style="italic"
+           font-weight="500"
+           x="0"
+           y="22"
+           textLength="145.64941"
+           id="tspan109"> element placed in a unique XML</tspan>
+        <tspan
+           font-family="Helvetica"
+           font-size="10"
+           font-style="italic"
+           font-weight="500"
+           x="145.2832"
+           y="22"
+           textLength="103.950195"
+           id="tspan111"> namespace; see text. }</tspan>
+      </text>
+      <path
+         d="M 59.5 108.7085 L 59.5 129.334 L 192 129.334"
+         marker-start="url(#FilledDiamond_Marker)"
+         stroke="black"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         stroke-width=".5"
+         id="path113" />
+      <text
+         transform="translate(66 115.5)"
+         fill="black"
+         id="text115">
+        <tspan
+           font-family="Helvetica"
+           font-size="10"
+           font-weight="500"
+           x="0"
+           y="10"
+           textLength="24.46289"
+           id="tspan117">notes</tspan>
+      </text>
+      <path
+         d="M 192 209.5 L 59.5 209.5 L 59.5 129.334"
+         stroke="black"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         stroke-width=".5"
+         id="path119" />
+      <text
+         transform="translate(66 196)"
+         fill="black"
+         id="text121">
+        <tspan
+           font-family="Helvetica"
+           font-size="10"
+           font-weight="500"
+           x="0"
+           y="10"
+           textLength="46.708984"
+           id="tspan123">annotation</tspan>
+      </text>
+      <text
+         transform="translate(167.5 115.5)"
+         fill="black"
+         id="text125">
+        <tspan
+           font-family="Helvetica"
+           font-size="10"
+           font-weight="500"
+           x=".16015625"
+           y="10"
+           textLength="16.6796875"
+           id="tspan127">0..1</tspan>
+      </text>
+      <text
+         transform="translate(167.5 195)"
+         fill="black"
+         id="text129">
+        <tspan
+           font-family="Helvetica"
+           font-size="10"
+           font-weight="500"
+           x=".16015625"
+           y="10"
+           textLength="16.6796875"
+           id="tspan131">0..1</tspan>
+      </text>
+    </g>
+  </g>
+</svg>
+<!-- /diagram -->
+
+* **`id` is an identifier, unique inside the model.** It is what a reaction writes when it refers to
+  a species, and it is what a rule names as its variable. In Rust it is the type `SId`, not a
+  string, so a value the specification would refuse cannot travel through the API by accident; in
+  Python it is the string the document holds.
+* **`metaid` is an identifier for the whole document.** It exists so that a package or an annotation
+  can point at an element of any kind, and unlike `id` it does not collide with the identifiers of
+  the model.
+* **`sboTerm` is a term of the Systems Biology Ontology.** The specification calls SBO terms optional
+  annotation, and gives each class its own permitted values; a tool may use one to recognise that a
+  species is a protein. The library reads the value and does not interpret it.
+* **`notes` is XHTML and `annotation` is arbitrary XML.** The library hands both over as XML
+  elements and never rewrites them, which is why a read, edit and write cycle preserves them.
+
+The example reads those members off the model, and shows the one thing about `SId` a Rust user meets
+early: the type refuses a string that is not an identifier.
+
+::::{tab-set}
+:::{tab-item} Rust
+:sync: rust
+```{literalinclude} ../../examples/sbml/object_model.rs
+:language: rust
+:start-after: ANCHOR: sbase
+:end-before: ANCHOR_END: sbase
+:dedent:
+```
+:::
+:::{tab-item} Python
+:sync: python
+```{literalinclude} ../../examples/sbml/object_model.py
+:language: python
+:start-after: ANCHOR: sbase
+:end-before: ANCHOR_END: sbase
+:dedent:
+```
+:::
+::::
+
+One property of the library's objects is worth knowing before the tour, because it explains what a
+program that holds two of them sees: an object is a **view of an element of the document**, not a
+copy of it. Reading through it reads the document, writing through it writes the document, and two
+objects for the same element see each other's edits.
+
+## Compartments, species and parameters
+
+These three are the nouns of a model. A **compartment** is a volume, an area or a point that the
+species live in; a **species** is a pool of one substance in one compartment; a **parameter** is a
+number the model names so that formulas can refer to it.
+
+Three attributes of a species trip people up, and the example reads all three:
+
+* a species holds a **concentration** or an **amount**, and `hasOnlySubstanceUnits` says which of
+  the two the numbers of the model mean;
+* `boundaryCondition` says that the species is not changed by the reactions of the model, and
+  `constant` says that nothing changes it at all, including rules and events;
+* the compartment is named by identifier, so the species does not contain the compartment.
+
+::::{tab-set}
+:::{tab-item} Rust
+:sync: rust
+```{literalinclude} ../../examples/sbml/object_model.rs
+:language: rust
+:start-after: ANCHOR: participants
+:end-before: ANCHOR_END: participants
+:dedent:
+```
+:::
+:::{tab-item} Python
+:sync: python
+```{literalinclude} ../../examples/sbml/object_model.py
+:language: python
+:start-after: ANCHOR: participants
+:end-before: ANCHOR_END: participants
+:dedent:
+```
+:::
+::::
+
+## Reactions and species references
+
+A **reaction** is the one object where the format's indirection becomes visible: it does not hold its
+species, it holds *references* to them. A `<speciesReference>` names a species and carries the
+stoichiometry, so the same species can be a reactant in one reaction and a product in another, with
+different coefficients, and a `<modifierSpeciesReference>` names a species that takes part without
+being consumed or produced, which is how an enzyme is written.
+
+Reactions also carry a `<kineticLaw>`, which is optional: a model can define the rate of a reaction
+by a rule instead, and the specification allows a reaction with no rate at all.
+
+::::{tab-set}
+:::{tab-item} Rust
+:sync: rust
+```{literalinclude} ../../examples/sbml/object_model.rs
+:language: rust
+:start-after: ANCHOR: reaction
+:end-before: ANCHOR_END: reaction
+:dedent:
+```
+:::
+:::{tab-item} Python
+:sync: python
+```{literalinclude} ../../examples/sbml/object_model.py
+:language: python
+:start-after: ANCHOR: reaction
+:end-before: ANCHOR_END: reaction
+:dedent:
+```
+:::
+::::
+
+The class diagram of the reaction is the clearest case of the two ways the specification composes
+objects: a reaction *is* an `SBase` (the arrow), and it *has* species references and a kinetic law
+(the diamonds).
 
 <!-- diagram: uml-reaction.svg -->
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
@@ -1232,46 +1894,229 @@ both the composition and the inheritance.
 </svg>
 <!-- /diagram -->
 
-The figure is the specification's, used with the permission of the SBML Editors;
-`biodivine-lib-sbml/docs-images/README.md` names where each figure comes from.
+## Rules
 
-## Accessors are views
+A **rule** states an equation that holds at every instant of a simulation, and the three kinds say
+how. An **assignment rule** replaces a value: whenever the value is needed, the formula is evaluated
+instead. A **rate rule** gives the derivative of a variable. An **algebraic rule** gives a relation
+with no designated left-hand side, which is what a conserved quantity or a steady-state assumption
+is written as.
 
-An accessor does not return a copy of a value: it returns a *view* of one attribute or one child,
-which reads with the rules of the specification and writes back into the same element. The view
-knows three things: the element, the name of the attribute or child, and the namespace it lives in -
-which is what makes a package's accessor one line (see [Writing an SBML extension](extensions.md)).
+A symbol that a rule assigns must not also be assigned elsewhere: a parameter with an assignment
+rule must not be `constant`, and a species with a rate rule must not be a boundary condition. The
+specification states that requirement in its appendix on model consistency rather than among its
+validation rules, and this library does not report it: a constant parameter that is also the target
+of an assignment rule validates with no issues. [Known limitations](limitations.md) records the gap.
 
-Reading has two forms, and the difference is what you want on a malformed document:
+::::{tab-set}
+:::{tab-item} Rust
+:sync: rust
+```{literalinclude} ../../examples/sbml/object_model.rs
+:language: rust
+:start-after: ANCHOR: rules
+:end-before: ANCHOR_END: rules
+:dedent:
+```
+:::
+:::{tab-item} Python
+:sync: python
+```{literalinclude} ../../examples/sbml/object_model.py
+:language: python
+:start-after: ANCHOR: rules
+:end-before: ANCHOR_END: rules
+:dedent:
+```
+:::
+::::
 
-* `get()` reads a *required* attribute and gives its value; on a document that violates the
-  specification it panics, because a caller who asks for the identifier of a species wants an
-  identifier. `get_checked()` returns a `Result` instead, which is what validation uses.
-* An optional attribute reads as an `Option`, so "the attribute is not there" and "the attribute is
-  there and empty" stay distinguishable.
+## Initial assignments
 
-## Lists
+A rule is a statement about a simulation; an **initial assignment** is a statement about time zero.
+It sets the starting value of a symbol by a formula, which is what a value that depends on the rest
+of the model needs and a literal attribute cannot express.
 
-A `listOf*` container is an `XmlList`: a typed list with a length, indexing, iteration, insertion
-and removal, and it is *typed*, so a list of species holds species. In Python a list of children is
-a sequence of typed objects, with the protocols a Python programmer expects (`len`, indexing,
-iteration, `append`, `pop`, and so on).
+The difference between an initial assignment and an assignment rule is worth remembering, because
+they look identical in a file: an initial assignment is evaluated once, before the simulation
+starts, and an assignment rule holds during the whole of it.
 
-An important detail: a list container is *optional* in the specification, so `model.species` is
-`None` when the document has no `listOfSpecies`. The accessor that creates it is explicit
-(`create_species` in Python, `get_or_create` in Rust), which keeps a read-only traversal from
-changing the document it walks.
+::::{tab-set}
+:::{tab-item} Rust
+:sync: rust
+```{literalinclude} ../../examples/sbml/object_model.rs
+:language: rust
+:start-after: ANCHOR: initial_assignments
+:end-before: ANCHOR_END: initial_assignments
+:dedent:
+```
+:::
+:::{tab-item} Python
+:sync: python
+```{literalinclude} ../../examples/sbml/object_model.py
+:language: python
+:start-after: ANCHOR: initial_assignments
+:end-before: ANCHOR_END: initial_assignments
+:dedent:
+```
+:::
+::::
 
-## What is not in the core
+## Events
 
-A package's content is reached in three ways, in increasing order of how much the library knows
-about it:
+An **event** watches a condition and, when the condition becomes true, assigns new values after an
+optional delay. Its parts are worth reading in order:
 
-* through the typed accessors of the package, when the library models it (FBC, Layout, Qual);
-* through a *cast* to a view, when the package is yours (see
-  [Writing an SBML extension](extensions.md));
-* through the *dynamic* accessors and the XML layer, when nobody modelled it: an attribute or a
-  child is reachable by name, and the XML element of any object is one accessor away.
+* the **trigger** is a formula that becomes true at the moment the event fires. Its two attributes
+  say what the trigger is before the simulation starts (`initialValue`) and whether a condition that
+  stops being true again cancels the event (`persistent`);
+* the **delay** is a formula giving the time between the trigger and the assignments, and it is
+  optional;
+* the **event assignments** are the values the event writes, one per symbol.
 
-The last one is the escape hatch, and it is the reason the library can promise that a read, edit and
-write cycle does not lose content it does not understand.
+::::{tab-set}
+:::{tab-item} Rust
+:sync: rust
+```{literalinclude} ../../examples/sbml/object_model.rs
+:language: rust
+:start-after: ANCHOR: events
+:end-before: ANCHOR_END: events
+:dedent:
+```
+:::
+:::{tab-item} Python
+:sync: python
+```{literalinclude} ../../examples/sbml/object_model.py
+:language: python
+:start-after: ANCHOR: events
+:end-before: ANCHOR_END: events
+:dedent:
+```
+:::
+::::
+
+## Constraints
+
+A **constraint** is a statement the model makes about itself: a formula that must not be false
+during a simulation. The library reads it like any other formula and does not enforce it: a
+constraint whose formula is literally false reports nothing. What the library does report about a
+constraint is whether the formula is legal, not whether it holds, so a constraint is a promise to the
+program that runs the model rather than a check the library performs.
+
+::::{tab-set}
+:::{tab-item} Rust
+:sync: rust
+```{literalinclude} ../../examples/sbml/object_model.rs
+:language: rust
+:start-after: ANCHOR: constraints
+:end-before: ANCHOR_END: constraints
+:dedent:
+```
+:::
+:::{tab-item} Python
+:sync: python
+```{literalinclude} ../../examples/sbml/object_model.py
+:language: python
+:start-after: ANCHOR: constraints
+:end-before: ANCHOR_END: constraints
+:dedent:
+```
+:::
+::::
+
+## Units
+
+A **unit definition** names a combination of the built-in units, and the model refers to it by
+identifier wherever a value carries units: the rate constant of the example is in `per_second`, and
+the definition says what that means. A unit has four attributes, and in the core language all four
+are written out.
+
+::::{tab-set}
+:::{tab-item} Rust
+:sync: rust
+```{literalinclude} ../../examples/sbml/object_model.rs
+:language: rust
+:start-after: ANCHOR: units
+:end-before: ANCHOR_END: units
+:dedent:
+```
+:::
+:::{tab-item} Python
+:sync: python
+```{literalinclude} ../../examples/sbml/object_model.py
+:language: python
+:start-after: ANCHOR: units
+:end-before: ANCHOR_END: units
+:dedent:
+```
+:::
+::::
+
+## Reference: the elements of the core language
+
+The tour above leaves out the kinds a model uses less often and the attributes whose meaning you can
+look up when you meet them. This section is that lookup table, not a reading sequence: it lists every
+element of the core language the library types, where it lives, and which of its attributes the
+specification requires. The rows are the core rows of the library's own attribute table
+(`src/constants/element.rs`).
+
+| element | held by | required attributes |
+| --- | --- | --- |
+| `sbml` | nothing (the root) | `level`, `version` |
+| `model` | `sbml` | none in the core |
+| `functionDefinition` | `listOfFunctionDefinitions` | `id` |
+| `unitDefinition` | `listOfUnitDefinitions` | `id` |
+| `unit` | `listOfUnits` | `kind`, `exponent`, `scale`, `multiplier` |
+| `compartment` | `listOfCompartments` | `id`, `constant` |
+| `species` | `listOfSpecies` | `id`, `compartment`, `hasOnlySubstanceUnits`, `boundaryCondition`, `constant` |
+| `parameter` | `listOfParameters` | `id`, `constant` |
+| `initialAssignment` | `listOfInitialAssignments` | `symbol` |
+| `algebraicRule` | `listOfRules` | none |
+| `assignmentRule` | `listOfRules` | `variable` |
+| `rateRule` | `listOfRules` | `variable` |
+| `constraint` | `listOfConstraints` | none |
+| `reaction` | `listOfReactions` | `id`, `reversible` |
+| `speciesReference` | `listOfReactants`, `listOfProducts` | `species`, `constant` |
+| `modifierSpeciesReference` | `listOfModifiers` | `species` |
+| `kineticLaw` | `reaction` | none |
+| `localParameter` | `listOfLocalParameters` | `id` |
+| `event` | `listOfEvents` | `useValuesFromTriggerTime` |
+| `trigger` | `event` | `initialValue`, `persistent` |
+| `priority` | `event` | none |
+| `delay` | `event` | none |
+| `eventAssignment` | `listOfEventAssignments` | `variable` |
+
+The attributes and children the tour does not use, one line each:
+
+* **`functionDefinition`** gives a name to a formula, and the formula is used through a `csymbol`
+  that refers to it; a model that writes its rate laws once and uses them twice has one.
+* **`localParameter`** is a parameter that exists only inside the kinetic law it belongs to, which
+  is how a rate constant is kept out of the model's namespace.
+* **`priority`** orders the events that fire at the same instant, and is meaningful only for a
+  program that reads it.
+* **`conversionFactor`** on a model or a species converts between the units of amount and the units
+  of extent when a reaction's rate is computed, and it is the Level 3 replacement for a conversion
+  the older levels expressed differently.
+* **`units`** on a parameter, a species or a compartment names the unit definition its value is in,
+  and **`substanceUnits`**, **`volumeUnits`**, **`areaUnits`**, **`lengthUnits`**, **`timeUnits`**
+  and **`extentUnits`** on the model name the defaults.
+* **`notes` and `annotation`** are the two children every object may carry. They are kept as XML
+  ([What SBML is](what-is-sbml.md) introduces them), and the library does not interpret them.
+
+Everything else in a real document belongs to a package: a `comp:submodel`, an `fbc:objective` or a
+`qual:transition` is not part of the core language. The next chapters are about those:
+[Levels, versions and packages](levels-versions-and-packages.md) explains how a document declares
+them, and the chapter after it shows one use case per package.
+
+## What you can do now
+
+* Reach any object of a core document by kind, and read its values with the types the specification
+  gives them.
+* Tell an identifier from a `metaid`, and say what `SBase` adds to every object.
+* Read a reaction the way the format writes it: references to species, and a kinetic law or a rule.
+* Look up the elements and required attributes the tour skipped.
+
+Where to go next: [Formulas](formulas.md) is the chapter about the `<math>` children this chapter
+kept pointing at, and [Validating a document](validation.md) is the chapter about the rule the tour
+mentions twice.
+
+The class descriptions and the two class diagrams of this chapter are adapted from the SBML
+specification; see [Where this text comes from](index.md#where-this-text-comes-from).

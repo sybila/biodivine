@@ -1,4 +1,4 @@
-"""Book chapter "MathML" - the Python half.
+"""Book chapter "Formulas" - the Python half.
 
 The chapter includes this file verbatim, and `tests/test_examples.py` runs it.
 """
@@ -28,18 +28,16 @@ document = sbml.reads(MODEL)
 model = document.model
 
 # ANCHOR: build
-# A formula is a tree of `MathNode`s. The leaves are built from the document they will
-# belong to,
-# and the operators are a closed set: `MathOperator` names every operator the subset
-# contains, and
-# each one knows its element name.
+# A formula is a tree of `MathNode`s. The leaves are built from the document they
+# will belong to, and the operators are a closed set: `MathOperator` names every
+# operator the subset contains, and each one knows its element name.
 x = sbml.MathNode.ci(document, "x")
 k = sbml.MathNode.ci(document, "k")
 product = sbml.MathNode.apply(document, sbml.MathOperator.TIMES, [x, k])
 
 # An `apply` node holds the operator first and then its arguments, so a formula is
-# navigated by
-# kind: the root is the application, and the operator is the kind of its first child.
+# navigated by kind: the root is the application, and the operator is the kind of
+# its first child.
 assert product.kind == sbml.MathNodeKind.APPLY
 assert len(product.children) == 3
 operator = product.children[0].kind
@@ -51,8 +49,8 @@ assert sbml.MathOperator.TIMES.name == "times"
 
 # ANCHOR: attach
 # The `<math>` element is the child that holds a formula: a kinetic law has one, and
-# so do a rule
-# and an event's delay. Attaching a tree serializes it into that element.
+# so do a rule and an event's delay. Attaching a tree serializes it into that
+# element.
 reaction = sbml.Reaction.new_empty(document)
 reaction.id = "r"
 reaction.reversible = False
@@ -65,8 +63,8 @@ assert math.expression.kind == sbml.MathNodeKind.APPLY
 
 # ANCHOR: read
 # Reading a formula back walks the same tree: the kinds come from the element names,
-# and the text of
-# a `ci` is the symbol it refers to. `to_string` is where the tree becomes text.
+# and the text of a `ci` is the symbol it refers to. `to_string` is where the tree
+# becomes text.
 written = document.to_string()
 assert "<apply>" in written, written
 assert "<times/>" in written, written

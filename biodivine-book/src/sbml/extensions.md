@@ -3,8 +3,9 @@
 A package is an extension of the core language: it adds elements and attributes of its own, it may
 add rules, and it has its own specification and namespace. This chapter shows how to implement one
 with this library, using the worked example that ships with the crate:
-`biodivine-lib-sbml/examples/extension-example.rs`. The regions below are that file verbatim, and
-`cargo test` runs the whole of it - so a package written this way is checked, not just described.
+`biodivine-lib-sbml/examples/extension-example.rs`. The regions below are that file verbatim, and the
+crate's `make examples` runs the whole of it, so a package written this way is checked and not just
+described.
 
 ## The namespace comes first
 
@@ -89,9 +90,10 @@ claims to be) and reports why not otherwise - `ExtensionError::NotDeclared`, or 
 element type.
 
 The full example also shows the other direction: a package that adds content to a document it is
-asked to edit has to *activate* itself, which is what `document.activate_package(prefix, url)` does.
-That call declares the package's namespace and records the package as required, which is what makes
-the document valid *after* the edit.
+asked to edit has to *activate* itself, which is what `Document::activate_package(namespace)` does in
+Rust and `document.activate_package(prefix, url)` in Python. That call declares the package's
+namespace and records the package as required, which is what makes the document valid *after* the
+edit.
 
 ## What a package cannot do from Python
 

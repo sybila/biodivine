@@ -6,23 +6,14 @@ them come from the specification itself.
 
 ## Which documents resolve a model
 
-The exact contract, repeated here because it is the thing a newcomer needs first:
-
-| level | versions | a model resolves? |
-| --- | --- | --- |
-| Level 3 | 1, 2 | **yes** |
-| Level 2 | 1, 2, 3, 4, 5 | **yes** |
-| Level 1 | any | **no** - readable, but the model is not modelled |
-| anything else | any | no |
-
-Level 2 Version 1 is worth one sentence of its own, because it is the version a reader is most
-likely to get wrong by hand: its namespace is `http://www.sbml.org/sbml/level2`, with *no* version
-in it (the versioned namespace starts at Level 2 Version 2), and its objects are named rather than
-identified - a compartment of that version has a `name`, and reading its `id` finds nothing.
+The exact contract, and the namespace of Level 2 Version 1, are on [Levels, versions and
+packages](levels-versions-and-packages.md).
 
 A document of a level the library does not model is *readable*: the XML tree is there, the container
-reports its level and version, its MathML is typed, and it can be edited and written back. What is
-missing is the model: `document.model` is `None`, and validation says so with the `unmodelled-level`
+reports its level and version, and the document can be edited and written back, including the
+elements the library does not understand. What is missing is the model, and with it every typed
+object: `document.model` is `None`, the formula layer is reached through the object that holds a
+formula, and there is no object to hold one. Validation says as much with the `unmodelled-level`
 lint, which is a `LibraryLint` of severity `INFO` - a diagnostic of this library rather than a rule
 of the specification, and not an error, because a document this library cannot model is not a
 *broken* document. A program that needs a model must therefore check for one:
@@ -34,15 +25,16 @@ if document.model is None:
 ```
 
 The lint is the signal, and `document.validate()` reports it with the reason. Level 1 in particular
-is a different language rather than an older spelling of this one: its compartments have names
-instead of identifiers and volumes instead of sizes, and its reactions are numbered rather than
-named. Reading such a document into the Level 3 object model would produce a model that *looks*
-right and is not, which is why the library declines instead.
+is a different language rather than an older spelling of this one: a compartment, a species and a
+reaction all have a required `name` and no identifier at all, a compartment has a `volume` rather
+than a size, and a species has a required `initialAmount` rather than a concentration. Reading such
+a document into the Level 3 object model would produce a model that *looks* right and is not, which
+is why the library declines instead.
 
 ## The subset of MathML
 
 SBML permits a subset of MathML, and the library models that subset (see
-[MathML formulas](mathml.md)). A formula element outside the subset is not lost - it stays in the
+[Formulas](formulas.md)). A formula element outside the subset is not lost - it stays in the
 document, and it is reachable through the XML element of the node it belongs to - but it has no
 typed node, and the validation layer reports it.
 
@@ -53,6 +45,24 @@ which ones it checked: the report names the rule of every finding, and a rule th
 leaves no trace. A document that validates is a document for which the implemented rules found
 nothing, which is not the same as a document that is correct - see the crate's `VALIDATION.md` for
 the list, and the `unmodelled-level` lint above for the case where a whole model was skipped.
+
+## A rule target that is over-determined is not reported
+
+The specification states, in its appendix on model consistency, that a symbol assigned by a rule must
+not also be assigned elsewhere: a parameter targeted by an assignment rule must not be `constant`,
+and a species targeted by a rate rule must not have `boundaryCondition="true"`. Those statements are
+recommendations for model consistency rather than validation rules, and this library does not report
+them: a document with either of those pairs validates with no issues. A document that makes such a
+statement twice is not invalid SBML, but a simulator may disagree with itself about it.
+
+## A logarithm with a base is reported as a violation
+
+Rule 10218 counts the arguments of every operator of the MathML subset. The subset permits a `log`
+to carry a `logbase` child, which makes it a two-argument application, and the library counts `log`
+as a one-argument operator: a formula such as `<apply><log/><logbase><cn>2</cn></logbase><cn>8</cn></apply>`
+is reported as `10218` even though the specification allows it. The formula is read correctly (the
+tree has the `logbase` as its first child) and written back unchanged, so the only consequence is a
+false report on a legal document.
 
 ## A rule set cannot be implemented in Python
 

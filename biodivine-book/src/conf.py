@@ -37,6 +37,7 @@ html_theme_options = {
     "github_url": "https://github.com/sybila/biodivine",
     "nav_links": [
         {"title": "XML DOM", "url": "xml-dom/index.html"},
+        {"title": "SBML", "url": "sbml/index.html"},
     ],
 }
 exclude_patterns = ["_build"]

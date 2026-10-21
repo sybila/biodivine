@@ -1,5 +1,5 @@
-//! Book chapter "Levels, packages and versions": which documents this library
-//! resolves a model for, and what it reports when it cannot.
+//! Book chapter "Levels, versions and packages": which documents this library resolves a
+//! model for, and what it reports when it cannot.
 //!
 //! Run with `cargo run --example sbml_levels`.
 
@@ -32,9 +32,8 @@ const L2V4: &str = r#"
 </sbml>
 "#;
 
-//  A Level 2 Version 1 document: the first version of Level 2, whose namespace has no
-// version in
-/// it (`.../level2`), which is the one thing that makes this pair special.
+/// A Level 2 Version 1 document: the first version of Level 2, whose namespace carries
+/// no version (`.../level2`), which is the one thing that makes this pair special.
 const L2V1: &str = r#"
 <sbml xmlns="http://www.sbml.org/sbml/level2" level="2" version="1">
   <model>
@@ -87,10 +86,8 @@ fn main() {
         let compartments = model.compartments().get().expect("the list is there");
         assert_eq!(compartments.len(), 1);
         // Level 2 Version 1 has no identifiers: its compartments have *names*. The
-        // two accessors
-        // say which one this document uses, and `get_checked` is the read that
-        // reports instead of
-        // panicking when the attribute is not there.
+        // two accessors say which one this document uses, and `get_checked` is the
+        // read that reports instead of panicking when the attribute is not there.
         let compartment = compartments.get(0);
         let label = compartment
             .id()
@@ -104,13 +101,11 @@ fn main() {
     // ANCHOR_END: resolve
 
     // ANCHOR: unmodelled
-    // A document of a level/version this library does not model is still *readable*:
-    // the XML tree
-    // is there, the container reports what it declares, and validation says that the
-    // model was not
-    // modelled. Reading it as a model is what an older-level document is *for*, so
-    // the library
-    // reports the situation as a lint rather than failing the read.
+    // A document of a level/version this library does not model is still
+    // *readable*: the XML tree is there, the container reports what it declares,
+    // and validation says that the model was not modelled. Reading it as a model is
+    // what an older-level document is *for*, so the library reports the situation
+    // as a lint rather than failing the read.
     let document = Sbml::read_str(L1V2).expect("the document is well-formed XML");
     assert_eq!(document.level().get(), 1);
     let issues = document
@@ -122,9 +117,8 @@ fn main() {
         .collect();
     assert_eq!(unmodelled.len(), 1);
     // The lint is a diagnostic of this library rather than a rule of the
-    // specification, and it is
-    // an `Info`: the document is not wrong, it is just not a document this library
-    // models.
+    // specification, and it is an `Info`: the document is not wrong, it is just not
+    // a document this library models.
     assert_eq!(unmodelled[0].kind(), RuleKind::LibraryLint);
     assert_eq!(unmodelled[0].severity(), SbmlIssueSeverity::Info);
     // ANCHOR_END: unmodelled

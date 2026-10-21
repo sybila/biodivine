@@ -34,6 +34,12 @@ test = true
 harness = false
 
 [[example]]
+name = "sbml_object_model"
+path = "examples/sbml/object_model.rs"
+test = true
+harness = false
+
+[[example]]
 name = "sbml_levels"
 path = "examples/sbml/levels.rs"
 test = true

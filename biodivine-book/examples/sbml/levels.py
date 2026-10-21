@@ -1,4 +1,4 @@
-"""Book chapter "Levels, packages and versions" - the Python half.
+"""Book chapter "Levels, versions and packages" - the Python half.
 
 The chapter includes this file verbatim, and `tests/test_examples.py` runs it.
 """
@@ -64,9 +64,9 @@ L1V2 = """
 # ANCHOR_END: documents
 
 # ANCHOR: resolve
-# The library models Level 3 (every version) and Level 2 (every version, including the
-# first one): reading such a document gives a model, and the accessors behave as they do
-# for Level 3 Version 2.
+# The library models Level 3 (every version) and Level 2 (every version, including
+# the first one): reading such a document gives a model, and the accessors behave as
+# they do for Level 3 Version 2.
 for name, source in [
     ("l3v1", L3V1),
     ("l3v2", L3V2),
@@ -79,29 +79,25 @@ for name, source in [
     compartments = model.compartments
     assert len(compartments) == 1
     # Level 2 Version 1 has no identifiers: its compartments have *names*, so the
-    # label of a
-    # compartment is whichever of the two the document uses.
+    # label of a compartment is whichever of the two the document uses.
     compartment = compartments[0]
     assert (compartment.id or compartment.name) == "cell"
 # ANCHOR_END: resolve
 
 # ANCHOR: unmodelled
 # A document of a level/version this library does not model is still *readable*: the
-# XML tree is
-# there, the container reports what it declares, and validation says that the model
-# was not
-# modelled. Reading it as a model is what an older-level document is *for*, so the
-# library reports
-# the situation as a lint rather than failing the read.
+# XML tree is there, the container reports what it declares, and validation says
+# that the model was not modelled. Reading it as a model is what an older-level
+# document is *for*, so the library reports the situation as a lint rather than
+# failing the read.
 document = sbml.reads(L1V2)
 assert document.level == 1
 issues = document.validate()
 unmodelled = [issue for issue in issues if issue.rule == "unmodelled-level"]
 assert len(unmodelled) == 1
 # The lint is a diagnostic of this library rather than a rule of the specification,
-# and it
-# is an `INFO`: the document is not wrong, it is just not a document this library
-# models.
+# and it is an `INFO`: the document is not wrong, it is just not a document this
+# library models.
 assert unmodelled[0].kind is sbml.RuleKind.LIBRARY_LINT
 assert unmodelled[0].severity is sbml.Severity.INFO
 # ANCHOR_END: unmodelled

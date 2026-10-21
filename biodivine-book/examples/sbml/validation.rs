@@ -1,6 +1,5 @@
-//! Book chapter "Validation": the report of a validation pass, its severities, and
-//! the guard that
-//! says part of a document was not walked.
+//! Book chapter "Validating a document": the report of a validation pass, its
+//! severities, and the guard that says part of a document was not walked.
 //!
 //! Run with `cargo run --example sbml_validation`.
 
@@ -35,10 +34,8 @@ fn main() {
 
     // ANCHOR: report
     // Validation returns the *issues* it found; it does not fail. Every issue names
-    // the rule that
-    // produced it (a specification rule number, or a name of the library's own
-    // diagnostics), the
-    // severity of that rule and a message.
+    // the rule that produced it (a specification rule number, or a name of the
+    // library's own diagnostics), the severity of that rule and a message.
     let issues = document
         .validate()
         .expect("no cancellation trigger is registered");
@@ -54,9 +51,8 @@ fn main() {
     // ANCHOR_END: report
 
     // ANCHOR: severities
-    // A document can have warnings and notes and still be fine: only an `Error` means
-    // the document
-    // violates the specification.
+    // A document can have warnings and notes and still be fine: only an `Error`
+    // means the document violates the specification.
     let errors = issues
         .iter()
         .filter(|it| it.severity() == SbmlIssueSeverity::Error);
@@ -64,21 +60,19 @@ fn main() {
     // ANCHOR_END: severities
 
     // ANCHOR: not-validated
-    // The walk skips a subtree whose *type check* failed, because the typed accessors
-    // of that
-    // subtree would be unsafe; it reports one issue for the subtree instead. A report
-    // without such
-    // an issue means that every object of the document was walked, which is what a
-    // test wants to
-    // know before it trusts the rest of the report.
+    // The walk skips a subtree whose *type check* failed, because the typed
+    // accessors of that subtree would be unsafe; it reports one issue for the
+    // subtree instead. A report without such an issue means that every object of
+    // the document was walked, which is what a test wants to know before it trusts
+    // the rest of the report.
     let not_validated = issues.iter().filter(|it| it.is_not_validated()).count();
     assert_eq!(not_validated, 0);
     // ANCHOR_END: not-validated
 
     // ANCHOR: fix
     // Fixing the violation makes the report empty: the second species gets an
-    // identifier of its
-    // own. (`id` is a *required* attribute, so its view takes the value directly.)
+    // identifier of its own. (`id` is a *required* attribute, so its view takes the
+    // value directly.)
     let model = document.model().get().expect("the document has a model");
     let species = model.species().get_or_create();
     let second = species.get(1);

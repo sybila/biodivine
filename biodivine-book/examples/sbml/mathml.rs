@@ -1,4 +1,4 @@
-//! Book chapter "MathML": build a formula, attach it to a model, and read it back.
+//! Book chapter "Formulas": read a formula, build one, and attach it to a model.
 //!
 //! Run with `cargo run --example sbml_mathml`.
 
@@ -34,11 +34,10 @@ fn main() {
     let document_element = model.xml_element().document();
 
     // ANCHOR: build
-    // A formula is a tree of `MathNode`s. The leaves are built from the document they
-    // will belong
-    // to, and the operators are a closed set: `MathOperator` names every operator the
-    // subset
-    // contains, and each one knows its element name and its arity.
+    // A formula is a tree of `MathNode`s. The leaves are built from the document
+    // they will belong to, and the operators are a closed set: `MathOperator` names
+    // every operator the subset contains, and each one knows its element name and
+    // its arity.
     let x = MathNode::ci(document_element.clone(), "x");
     let k = MathNode::ci(document_element.clone(), "k");
     let product = MathNode::apply(
@@ -47,18 +46,16 @@ fn main() {
         vec![x.clone(), k.clone()],
     );
 
-    // A node knows what it is and which children it has.
-    // An `apply` node holds the operator first and then its arguments, so a formula
-    // is navigated by
-    // kind: the root is the application, and the operator is the kind of its first
-    // child.
+    // A node knows what it is and which children it has. An `apply` node holds the
+    // operator first and then its arguments, so a formula is navigated by kind: the
+    // root is the application, and the operator is the kind of its first child.
     assert_eq!(product.kind(), MathNodeKind::Apply);
     assert_eq!(product.children().len(), 3);
     let operator = product.children()[0].kind();
     assert_eq!(operator, MathNodeKind::Operator(MathOperator::Times));
     // The kind of an operator node carries the operator itself, and an operator is
-    // not one of the
-    // *declared* element kinds: it is one of the closed set of operators.
+    // not one of the *declared* element kinds: it is one of the closed set of
+    // operators.
     assert!(!operator.is_declared_element());
     assert_eq!(operator.element_name(), "times");
     assert_eq!(MathOperator::Times.name(), "times");
@@ -68,8 +65,8 @@ fn main() {
 
     // ANCHOR: attach
     // The `<math>` element is the child that holds a formula: `KineticLaw` has one,
-    // and so do a
-    // rule and an event's delay. Attaching a tree serializes it into that element.
+    // and so do a rule and an event's delay. Attaching a tree serializes it into
+    // that element.
     let parameters = model.parameters().get_or_create();
     assert_eq!(parameters.len(), 1);
     let reaction =
@@ -88,9 +85,8 @@ fn main() {
 
     // ANCHOR: read
     // Reading a formula back walks the same tree: the kinds come from the element
-    // names, and the
-    // text of a `ci` is the symbol it refers to. `to_xml_string` is where the tree
-    // becomes text.
+    // names, and the text of a `ci` is the symbol it refers to. `to_xml_string` is
+    // where the tree becomes text.
     let written = document
         .to_xml_string()
         .expect("the document can be serialized");
@@ -106,7 +102,8 @@ fn main() {
     assert_eq!(number.payload(), "2");
     // ANCHOR_END: read
 
-    // The model still validates: the formula above is inside the subset SBML permits.
+    // The model still validates: the formula above is inside the subset SBML
+    // permits.
     let issues = document
         .validate()
         .expect("no cancellation trigger is registered");

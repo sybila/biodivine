@@ -57,9 +57,11 @@ says *what* is wrong without saying *where* is not much use on a document with a
 
 ## Severities
 
-A finding is an `Error`, a `Warning` or a `Note` - which the API calls `INFO` and the Rust API calls
-`SbmlIssueSeverity::Info`. Only an `Error` means the document violates the specification; the other
-two are things a reader should know about, and a document with them is still a valid document. The *kind* of a rule is a separate axis: a `SpecRule` is a rule of the
+A finding has one of three severities: `Error`, `Warning` or `Info`, which is the API's spelling of
+what a reader would call a note. The rules this library implements are errors and infos today, and no
+rule it checks is a warning, so a `Warning` in a report is not something you will meet yet. Only an
+`Error` means the document violates the specification; a document whose report holds only infos is
+still a valid document. The *kind* of a rule is a separate axis: a `SpecRule` is a rule of the
 specification, and a `LibraryLint` is a diagnostic this library adds (an unused namespace
 declaration, a model that was not modelled).
 
@@ -150,7 +152,7 @@ report is not lost. In Rust the report is the only form, and the caller decides:
 
 ```rust
 let issues = document.validate()?;
-if !issues.is_valid() {
+if !issues.is_empty() {
     return Err(issues);
 }
 ```

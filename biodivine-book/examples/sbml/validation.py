@@ -1,4 +1,4 @@
-"""Book chapter "Validation" - the Python half.
+"""Book chapter "Validating a document" - the Python half.
 
 The chapter includes this file verbatim, and `tests/test_examples.py` runs it.
 """
@@ -30,10 +30,8 @@ document = sbml.reads(BROKEN)
 
 # ANCHOR: report
 # Validation returns the *issues* it found; it does not fail. Every issue names the
-# rule that
-# produced it (a specification rule number, or a name of the library's own
-# diagnostics), the
-# severity of that rule and a message.
+# rule that produced it (a specification rule number, or a name of the library's own
+# diagnostics), the severity of that rule and a message.
 issues = document.validate()
 assert len(issues) == 1
 
@@ -47,9 +45,8 @@ print(issue.message)
 # ANCHOR_END: report
 
 # ANCHOR: severities
-# A document can have warnings and notes and still be fine: only an `ERROR` means the
-# document
-# violates the specification.
+# A document can have warnings and notes and still be fine: only an `ERROR` means
+# the document violates the specification.
 assert not issues.is_valid
 assert len(issues.errors) == 1
 assert len(issues.warnings) == 0
@@ -57,12 +54,9 @@ assert len(issues.warnings) == 0
 
 # ANCHOR: not-validated
 # The walk skips a subtree whose *type check* failed, because the typed accessors of
-# that subtree
-# would be unsafe; it reports one issue for the subtree instead. A report without such
-# an issue
-# means that every object of the document was walked, which is what a test wants to
-# know before it
-# trusts the rest of the report.
+# that subtree would be unsafe; it reports one issue for the subtree instead. A
+# report without such an issue means that every object of the document was walked,
+# which is what a test wants to know before it trusts the rest of the report.
 not_validated = [issue for issue in issues if issue.is_not_validated]
 assert not_validated == []
 # ANCHOR_END: not-validated

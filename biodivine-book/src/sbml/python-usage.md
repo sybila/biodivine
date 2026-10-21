@@ -56,11 +56,15 @@ follows the container convention: a report is true when it is *not empty*.
 
 ## Errors
 
-Every failure is an exception that derives from `SbmlError`: `SbmlXmlError` (not well-formed XML),
-`SbmlDocumentError` (no root element), `SbmlUnsupportedLevelError` (a level the library cannot
-read), `SbmlCancelledError` (the operation was interrupted), `SbmlIoError` (the file could not be
-read or written), and `SbmlValidationError` (a strict validation that found an error, carrying the
-`issues`).
+Every failure is an exception that derives from `SbmlError`: `SbmlXmlError` (not well-formed XML,
+which includes a document with no root element), `SbmlIoError` (the file could not be read or
+written), `SbmlCancelledError` (the operation was interrupted) and `SbmlValidationError` (a strict
+validation that found an error, carrying the `issues`). The hierarchy also declares
+`SbmlUnsupportedLevelError`, which nothing raises today: a document of a level the library does not
+model reads, and the `unmodelled-level` lint is what tells you about it (see [Levels, versions and
+packages](levels-versions-and-packages.md)). `SbmlDocumentError` is declared for the same reason and
+is reported as an XML error in practice: the parser already rejects a document without a root
+element.
 
 ## Interruption
 
