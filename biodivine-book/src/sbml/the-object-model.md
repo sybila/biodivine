@@ -657,8 +657,8 @@ Three attributes of a species trip people up, and the example reads all three:
 A **reaction** is the one object where the format's indirection becomes visible: it does not hold its
 species, it holds *references* to them. A `<speciesReference>` names a species and carries the
 stoichiometry, so the same species can be a reactant in one reaction and a product in another, with
-different coefficients, and a `<modifierSpeciesReference>` names a species that takes part without
-being consumed or produced, which is how an enzyme is written.
+different coefficients. A `<modifierSpeciesReference>` names a species that takes part without being
+consumed or produced, which is how an enzyme is written.
 
 Reactions also carry a `<kineticLaw>`, which is optional: a model can define the rate of a reaction
 by a rule instead, and the specification allows a reaction with no rate at all.

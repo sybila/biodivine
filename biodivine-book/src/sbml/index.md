@@ -6,16 +6,31 @@ teaches you the format and the library that reads it at the same time, so that t
 a wall of tags and the library stops being a list of functions.
 
 The library is a Rust crate (`biodivine-lib-sbml`) with a Python package on top of it
-(`biodivine.sbml`). Every example in this part is shown twice, in Rust and in Python, with a switch
-between the two: read the one you use, and glance at the other to see what it is called there.
-Every example is also a program that runs, so nothing here is pseudo-code.
+(`biodivine.sbml`). In Python it is one command, `pip install biodivine`. In Rust the crate is not
+published on crates.io yet, so a project depends on it through git:
+
+```toml
+[dependencies]
+biodivine-lib-sbml = { git = "https://github.com/sybila/biodivine-lib-sbml" }
+```
+
+An unpinned git dependency follows that repository's default branch, and the branch is behind the
+checkout this book is built against: it has no `arrays`, `comp`, `distrib`, `dyn`, `groups`, `multi`
+or `req` module, so the package sections of [The packages in practice](packages-in-practice.md) and
+the workflows that read those packages need the checkout this book documents rather than the
+published branch. [For maintainers](for-maintainers.md) states which branches are behind.
+
+[Installation](../installation.md) is the book-level page for both, including how to build the Python
+package from source. Every example in this part is shown twice, in Rust and in Python, with a switch
+between the two: read the one you use, and glance at the other to see what it is called there. Every
+example is also a program that runs, so nothing here is pseudo-code.
 
 ## What SBML is
 
 SBML, the *Systems Biology Markup Language*, is an electronic model representation format for
-systems biology. It describes the things a model of a biological system is made of - compartments,
-species, reactions, the mathematics that connects them - and it does so in XML, so that a program
-that simulates a model, one that draws it and one that analyses it can exchange it.
+systems biology. It describes the things a model of a biological system is made of: compartments,
+species, reactions, and the mathematics that connects them. It writes them in XML, so that a program
+that simulates a model, one that draws it and one that analyses it can exchange the model.
 
 SBML is not a programming language and not a simulation algorithm, and it is deliberately not a
 universal modelling language either: it is a common intermediate format that carries the essential
@@ -53,12 +68,13 @@ types.
 **You are new to SBML.** Read [What SBML is](what-is-sbml.md), [The object
 model](the-object-model.md), [Formulas](formulas.md) and [Levels, versions and
 packages](levels-versions-and-packages.md) first, in that order, and stop wherever you have what you
-need. Those four chapters teach the format; chapters 6 and 7 add the packages and the validation, and
-chapter 8 is where they come together in tasks.
+need. Those four chapters teach the format; [the packages in practice](packages-in-practice.md) and
+[Validating a document](validation.md) add the packages and the reports, and chapter 8 is where they
+come together in tasks.
 
-**You have a job to do.** Go to the workflows, chapter 8, and pick the one that matches: inspecting
-a model you downloaded, changing a value and writing it back, checking and repairing one, or reading
-a qualitative or a constraint-based model. Each workflow says in its first lines what it assumes you
+**You have a job to do.** Go to [the workflows](workflows/index.md), chapter 8, and pick the one
+that matches: inspecting a model you downloaded, changing a value and writing it back, checking and
+repairing one, or reading a qualitative or a constraint-based model. Each workflow says in its first lines what it assumes you
 know, and links back into chapters 2 to 7 for the rest.
 
 ## The chapters
@@ -70,12 +86,12 @@ know, and links back into chapters 2 to 7 for the rest.
 | 3 | [The object model](the-object-model.md) | one example per kind of object, and what `SBase`, `SId` and `metaId` mean |
 | 4 | [Formulas](formulas.md) | the MathML subset: reading a formula and building one |
 | 5 | [Levels, versions and packages](levels-versions-and-packages.md) | the three axes, and which documents the library resolves a model for |
-| 6 | packages in practice | FBC, qual, comp, multi, layout, groups and the other typed packages, one use case each |
+| 6 | [The packages in practice](packages-in-practice.md) | FBC, qual, comp, multi, layout, groups and the other typed packages, one use case each |
 | 7 | [Validating a document](validation.md) | the report, its severities, what is not checked, and the repair |
-| 8 | the workflows | inspecting a model, changing and saving a value, checking and repairing, qualitative and constraint-based models |
+| 8 | [The workflows](workflows/index.md) | inspecting a model, changing and saving a value, checking and repairing, qualitative and constraint-based models |
 | 9 | [Using the Python package](python-usage.md) | what is Pythonic on purpose, the exceptions, and interruption |
 | 10 | [Known limitations](limitations.md) | what the library does not do, stated plainly |
-| 11 | for maintainers | the four repositories, the gates, the setup, and how to add a package |
+| 11 | [For maintainers](for-maintainers.md) | the four repositories, the gates, the setup, and how to add a package |
 
 ## Where this text comes from
 
@@ -102,7 +118,7 @@ this part needs a term the specification does not use, it says so at first use.
 ## Where to go next
 
 * Read [What SBML is](what-is-sbml.md) next if you are starting from nothing.
-* Read the workflows next if you already have a file and a task.
+* Read [the workflows](workflows/index.md) next if you already have a file and a task.
 * Read [Known limitations](limitations.md) first if you are deciding whether to depend on the
   library at all.
 
@@ -113,9 +129,10 @@ what-is-sbml
 the-object-model
 formulas
 levels-versions-and-packages
+packages-in-practice
 validation
+workflows/index
 python-usage
 limitations
-extensions
-design-notes
+for-maintainers
 ```

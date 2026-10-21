@@ -40,6 +40,30 @@ test = true
 harness = false
 
 [[example]]
+name = "sbml_workflow"
+path = "examples/sbml/workflow.rs"
+test = true
+harness = false
+
+[[example]]
+name = "sbml_qual"
+path = "examples/sbml/qual.rs"
+test = true
+harness = false
+
+[[example]]
+name = "sbml_fbc"
+path = "examples/sbml/fbc.rs"
+test = true
+harness = false
+
+[[example]]
+name = "sbml_packages"
+path = "examples/sbml/packages.rs"
+test = true
+harness = false
+
+[[example]]
 name = "sbml_levels"
 path = "examples/sbml/levels.rs"
 test = true

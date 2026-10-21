@@ -280,8 +280,8 @@ lost: it stays in the XML tree, reachable through the XML element of the object 
 * Find the authoritative statement of what of a package is typed and checked.
 
 Where to go next: [Validating a document](validation.md) is the chapter about the report the lint of
-this chapter appears in, and [Writing an SBML extension](extensions.md) is the chapter for a package
-of your own, which is the only way this list of ten grows.
+this chapter appears in, and [For maintainers](for-maintainers.md) is the chapter
+that says what adding a package to this library costs, and how a package of your own is written.
 
 The description of the levels, the versions and the package mechanism of this chapter is adapted
 from the SBML specification, including its example of a package declaration; see [Where this text

@@ -180,9 +180,9 @@ Trigonometric and hyperbolic operators, each of one argument:
 | `csch` | hyperbolic cosecant | `arccsch` | inverse hyperbolic cosecant |
 | `coth` | hyperbolic cotangent | `arccoth` | inverse hyperbolic cotangent |
 
-The constants, each an element with no content and no arguments: `true` and `false` are the two
-Boolean ones, `notanumber` is the result of an undefined operation, `pi` is the ratio of a circle's
-circumference to its diameter, `infinity` is the limit that is larger than any number, and
+The constants, each an element with no content and no arguments, are six. `true` and `false` are the
+two Boolean ones. `notanumber` is the result of an undefined operation, `pi` is the ratio of a
+circle's circumference to its diameter, `infinity` is the limit that is larger than any number, and
 `exponentiale` is the base of the natural logarithm.
 
 The four symbols of SBML are written as the content of a `csymbol` whose `definitionURL` names them,
