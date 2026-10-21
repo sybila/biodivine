@@ -70,10 +70,11 @@ either narrower or wider than the specification:
   it a two-argument application, and the library counts `log` as a one-argument operator, so such a
   formula is reported as `10218` even though the specification allows it. The formula is read
   correctly and written back unchanged.
-* **A transition has no typed identifier.** The qual package identifies a transition with a
-  `qual:id` attribute, and the typed accessors do not read it: in Rust `Transition` has no accessor
-  for it, and in Python `transition.id` reads the core `id` attribute instead, so it is `None`. The
-  value is still in the document, reachable through the XML element of the transition.
+* **A transition's identifier is read under its own name.** The qual package identifies a
+  transition with a `qual:id` attribute, which is not the core `id` attribute, so the typed accessors
+  spell it `qual_id()` in Rust and `qual_id` in Python (`qual_name` for `qual:name`). Reading
+  `transition.id` returns the core attribute, which a transition normally does not carry, so it is
+  `None` by design rather than by omission.
 * **A warning is not a severity you will meet.** The report can carry three severities, and every
   rule this library checks is an error or an info.
 
