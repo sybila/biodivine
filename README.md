@@ -27,11 +27,31 @@ code in this workspace.
 
 ## Getting started
 
+The clone command uses SSH. Without an SSH key the submodule fetch fails after the root clone and
+leaves a half-populated checkout, so use the HTTPS form with a one-command rewrite instead:
+
 ```sh
-git clone --recurse-submodules git@github.com:sybila/biodivine.git
+git clone --recurse-submodules git@github.com:sybila/biodivine.git      # with an SSH key
+git -c url."https://github.com/".insteadOf="git@github.com:" \
+    clone --recurse-submodules https://github.com/sybila/biodivine.git  # without one
 cd biodivine/biodivine-book
 make python-env    # builds the Python packages from ../biodivine-py into .venv
 make verify        # runs every example of the book and builds it
 ```
 
-Each repository has its own `README.md` and `Makefile` with its development workflow.
+### Prerequisites
+
+A Rust toolchain with the `rustfmt` and `clippy` components, a C linker and headers
+(`build-essential` on Debian), and CPython 3.9 or newer with its development headers
+(`python3-dev`), because the `_sys` crates link against libpython when their tests run. Two more
+tools are needed by one gate each: nightly with the `miri` component for the
+`biodivine-lib-xml-dom` gate, and the MSRV toolchain (`cargo +1.95.0`) for `biodivine-py`, which
+rustup downloads on first use. `rustup component add rustfmt clippy` and
+`rustup toolchain install nightly --profile minimal --component miri,rust-src` are the two
+commands that install the first and the third of these.
+
+Each repository has its own `README.md` and `Makefile` with its development workflow, and its own
+`AGENTS.md` with the conventions an automated collaborator follows. The book's chapter
+[For maintainers](biodivine-book/src/sbml/for-maintainers.md) is the maintainer's half of the
+documentation: what a fresh clone sees today, which gate defends what, how to add an SBML package,
+and where every number in the documentation comes from.
