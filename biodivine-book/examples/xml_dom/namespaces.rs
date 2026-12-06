@@ -57,6 +57,28 @@ fn main() {
     );
     // ANCHOR_END: attributes
 
+    // ANCHOR: matching
+    // Matching by expanded name ignores the prefix, and a vocabulary that allows
+    // an attribute both unprefixed and prefixed can collect every spelling.
+    let matching = Document::parse_string(concat!(
+        r#"<m:math xmlns:m="http://www.w3.org/1998/Math/MathML""#,
+        r#" xmlns:s="http://sbml">"#,
+        r#"<m:cn units="a" s:units="b">1</m:cn></m:math>"#
+    ))
+    .unwrap();
+    let math = matching.root().unwrap();
+    assert!(math.has_name("math", Some("http://www.w3.org/1998/Math/MathML")));
+    assert!(!math.has_name("math", None));
+    let cn = math.child_element_at(0).unwrap();
+    let values: Vec<String> = cn
+        .attributes_with_local_name("units")
+        .into_iter()
+        .map(|(_name, value)| value.as_str().to_string())
+        .collect();
+    // The attribute in no namespace comes first.
+    assert_eq!(values, ["a", "b"]);
+    // ANCHOR_END: matching
+
     // ANCHOR: xml_prefix
     // The `xml` prefix needs no declaration.
     assert_eq!(

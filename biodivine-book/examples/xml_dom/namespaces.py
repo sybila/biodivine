@@ -27,6 +27,21 @@ assert child.attribute(("attr", xml.Namespace("http://example.com", "ex"))) == "
 assert child.resolve_attribute_name("item").namespace is None
 # ANCHOR_END: attributes
 
+# ANCHOR: matching
+# Matching by expanded name ignores the prefix, and a vocabulary that allows an
+# attribute both unprefixed and prefixed can collect every spelling.
+matching = xml.Document.parse(
+    '<m:math xmlns:m="http://www.w3.org/1998/Math/MathML" xmlns:s="http://sbml">'
+    '<m:cn units="a" s:units="b">1</m:cn></m:math>'
+)
+math = matching.root
+assert math.has_name("math", "http://www.w3.org/1998/Math/MathML")
+assert not math.has_name("math")
+cn = math.child_element_at(0)
+# The attribute in no namespace comes first.
+assert [value for _name, value in cn.attributes_with_local_name("units")] == ["a", "b"]
+# ANCHOR_END: matching
+
 # ANCHOR: xml_prefix
 # The `xml` prefix is bound to its reserved URI without any declaration.
 assert (

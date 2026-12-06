@@ -33,6 +33,21 @@ fn main() {
     assert_eq!(a.index_in_parent(), Some(0));
     // ANCHOR_END: traversal
 
+    // ANCHOR: element_traversal
+    // Element-only navigation skips text, comments and the other node kinds, so
+    // reading a structured vocabulary needs no `as_element` step.
+    let mixed = Document::parse_string(
+        "<list>\n  <item/>\n  <!-- note -->\n  <item><sub/></item>\n</list>",
+    )
+    .unwrap();
+    let list = mixed.root().unwrap();
+    assert_eq!(list.children().len(), 7);
+    assert_eq!(list.child_element_count(), 2);
+    let second = list.child_element_at(1).unwrap();
+    assert!(second.parent_element().unwrap().ptr_eq(&list));
+    assert_eq!(list.descendant_elements().len(), 3);
+    // ANCHOR_END: element_traversal
+
     // ANCHOR: editing
     // Structural editing is atomic and cycle-safe.
     let x = document.create_element(QualifiedName::without_namespace("x").unwrap());

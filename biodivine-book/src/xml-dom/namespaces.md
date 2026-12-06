@@ -90,6 +90,33 @@ to `http://www.w3.org/XML/1998/namespace` without a declaration, so `xml:lang`, 
 :::
 ::::
 
+To recognize an element of a vocabulary, compare its expanded name with `has_name(local_name,
+namespace_uri)` rather than its local name alone, which would also accept an element of the same
+name from another vocabulary. Some vocabularies (SBML's `units` on MathML numbers, for one) allow
+an attribute to be written both unprefixed and with a prefix; `attributes_with_local_name` returns
+every spelling, the unprefixed one first.
+
+::::{tab-set}
+:::{tab-item} Rust
+:sync: rust
+```{literalinclude} ../../examples/xml_dom/namespaces.rs
+:language: rust
+:start-after: ANCHOR: matching
+:end-before: ANCHOR_END: matching
+:dedent:
+```
+:::
+:::{tab-item} Python
+:sync: python
+```{literalinclude} ../../examples/xml_dom/namespaces.py
+:language: python
+:start-after: ANCHOR: matching
+:end-before: ANCHOR_END: matching
+:dedent:
+```
+:::
+::::
+
 ::::{tab-set}
 :::{tab-item} Rust
 :sync: rust

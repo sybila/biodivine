@@ -74,6 +74,17 @@ fn main() {
     );
     // ANCHOR_END: other_nodes
 
+    // ANCHOR: text_content
+    // The character data of a subtree is its text and CDATA, concatenated;
+    // comments and processing instructions are not part of it.
+    let root = mixed.root().unwrap();
+    assert_eq!(root.text_content(), "b<raw>");
+    // Setting it replaces every child with a single text node.
+    root.set_text_content("plain").unwrap();
+    assert_eq!(root.children().len(), 1);
+    assert_eq!(root.text_content(), "plain");
+    // ANCHOR_END: text_content
+
     // ANCHOR: entities
     // Predefined entities and character references are expanded.
     let text = Document::parse_string("<a>AT&amp;T &#65;</a>").unwrap();
