@@ -13,8 +13,7 @@ does not repeat the API: it is about the things that are only true of the Python
 pip install 'biodivine>=0.2.0'
 ```
 
-The package installs the compiled extension as an exact-version dependency. During release
-preparation, use the source checkout described in
+The package installs the compiled extension as an exact-version dependency. For a source build, see
 [Installation](../installation.md); the module is the `sbml` part of the `biodivine` package, and the
 native extension it sits on is `biodivine_sys.sbml` (you never need to import the latter).
 

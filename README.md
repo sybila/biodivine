@@ -4,6 +4,9 @@ Biodivine is a family of libraries for systems biology, written in Rust and avai
 Each library is its own repository; this repository brings them together as git submodules, along
 with the documentation that covers all of them.
 
+Read the [published Biodivine book](https://biodivine.fi.muni.cz/book/latest/) for tutorials and
+runnable Rust and Python examples.
+
 | path | what it is |
 | --- | --- |
 | [`biodivine-lib-xml-dom`](https://github.com/sybila/biodivine-lib-xml-dom) | an XML DOM library: the `biodivine-lib-xml-dom` crate, plus its thin PyO3 wrapper crate |
@@ -55,3 +58,6 @@ Each repository has its own `README.md` and `Makefile` with its development work
 [For maintainers](biodivine-book/src/sbml/for-maintainers.md) is the maintainer's half of the
 documentation: what a fresh clone sees today, which gate defends what, how to add an SBML package,
 and where every number in the documentation comes from.
+
+The [book release instructions](biodivine-book/README.md#publishing-the-book) explain how to
+publish a snapshot of the workspace.
