@@ -29,6 +29,14 @@ WORKSPACE = ROOT.parent
 CHAPTERS = {
     "xml-dom/building-documents.md": ["biodivine-lib-xml-dom/docs/assets/model.svg"],
     "xml-dom/python-usage.md": ["biodivine-lib-xml-dom/docs/assets/layers.svg"],
+    "sbml/what-is-sbml.md": ["biodivine-lib-sbml/docs-images/uml-model.svg"],
+    "sbml/the-object-model.md": [
+        "biodivine-lib-sbml/docs-images/uml-sbase.svg",
+        "biodivine-lib-sbml/docs-images/uml-reaction.svg",
+    ],
+    "sbml/levels-versions-and-packages.md": [
+        "biodivine-lib-sbml/docs-images/uml-sbml-container.svg",
+    ],
 }
 
 BEGIN = "<!-- diagram: {name} -->"

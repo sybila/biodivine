@@ -54,6 +54,15 @@ assert [child.kind for child in mixed.root] == [
 ]
 # ANCHOR_END: other_nodes
 
+# ANCHOR: text_content
+# The character data of a subtree is its text and CDATA, concatenated; assigning
+# it replaces every child with a single text node.
+assert mixed.root.text_content == "b<raw>"
+mixed.root.text_content = "plain"
+assert len(mixed.root) == 1
+assert mixed.root.text_content == "plain"
+# ANCHOR_END: text_content
+
 # ANCHOR: entities
 # Predefined entities and character references are expanded.
 text = xml.Document.parse("<a>AT&amp;T &#65;</a>")

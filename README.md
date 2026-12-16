@@ -4,14 +4,18 @@ Biodivine is a family of libraries for systems biology, written in Rust and avai
 Each library is its own repository; this repository brings them together as git submodules, along
 with the documentation that covers all of them.
 
- > This repository is currently a work in progress, aiming to unify and improve our existing 
- > codebase. A lot of the writing has been heavily assited by LLMs, but all major features and 
- > algorithms are designed and reviewed by human authors. If you find a discrepancy anywhere,
- > feel free to reach out to us.
+> This repository is currently a work in progress, aiming to unify and improve our existing
+> codebase. A lot of the writing has been heavily assisted by LLMs, but all major features and
+> algorithms are designed and reviewed by human authors. If you find a discrepancy anywhere,
+> feel free to reach out to us.
+
+Read the [published Biodivine book](https://biodivine.fi.muni.cz/book/latest/) for tutorials and
+runnable Rust and Python examples.
 
 | path | what it is |
 | --- | --- |
 | [`biodivine-lib-xml-dom`](https://github.com/sybila/biodivine-lib-xml-dom) | an XML DOM library: the `biodivine-lib-xml-dom` crate, plus its thin PyO3 wrapper crate |
+| [`biodivine-lib-sbml`](https://github.com/sybila/biodivine-lib-sbml) | an SBML library built on the XML DOM: the `biodivine-lib-sbml` crate, plus its thin PyO3 wrapper crate |
 | [`biodivine-py`](https://github.com/sybila/biodivine-py) | the Python bindings of every library: the `biodivine-sys` native extension and the `biodivine` package |
 | [`biodivine-book`](biodivine-book) | the Biodivine book: tutorials for every library, with runnable examples in Rust and Python |
 
@@ -31,11 +35,34 @@ code in this workspace as committed.
 
 ## Getting started
 
+The clone command uses SSH. Without an SSH key the submodule fetch fails after the root clone and
+leaves a half-populated checkout, so use the HTTPS form with a one-command rewrite instead:
+
 ```sh
-git clone --recurse-submodules git@github.com:sybila/biodivine.git
+git clone --recurse-submodules git@github.com:sybila/biodivine.git      # with an SSH key
+git -c url."https://github.com/".insteadOf="git@github.com:" \
+    clone --recurse-submodules https://github.com/sybila/biodivine.git  # without one
 cd biodivine/biodivine-book
 make python-env    # builds the Python packages from ../biodivine-py into .venv
 make verify        # runs every example of the book and builds it
 ```
 
-Each repository has its own `README.md` and `Makefile` with its development workflow.
+### Prerequisites
+
+A Rust toolchain with the `rustfmt` and `clippy` components, a C linker and headers
+(`build-essential` on Debian), and CPython 3.9 or newer with its development headers
+(`python3-dev`), because the `_sys` crates link against libpython when their tests run. Two more
+tools are needed by one gate each: nightly with the `miri` component for the
+`biodivine-lib-xml-dom` gate, and the MSRV toolchain (`cargo +1.95.0`) for `biodivine-py`, which
+rustup downloads on first use. `rustup component add rustfmt clippy` and
+`rustup toolchain install nightly --profile minimal --component miri,rust-src` are the two
+commands that install the first and the third of these.
+
+Each repository has its own `README.md` and `Makefile` with its development workflow, and its own
+`AGENTS.md` with the conventions an automated collaborator follows. The book's chapter
+[For maintainers](biodivine-book/src/sbml/for-maintainers.md) is the maintainer's half of the
+documentation: what a fresh clone sees today, which gate defends what, how to add an SBML package,
+and where every number in the documentation comes from.
+
+The [book release instructions](biodivine-book/README.md#publishing-the-book) explain how to
+publish a snapshot of the workspace.

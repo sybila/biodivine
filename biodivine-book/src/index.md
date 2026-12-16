@@ -37,6 +37,7 @@ example in the book between Rust and Python:
 | library | Rust crate | Python module | what it does |
 | --- | --- | --- | --- |
 | [XML DOM](xml-dom/index.md) | `biodivine-lib-xml-dom` | `biodivine.xml_dom` | build, parse, edit, validate and serialize XML documents, with full namespace support and thread-safe documents |
+| [SBML](sbml/index.md) | `biodivine-lib-sbml` | `biodivine.sbml` | read, edit and validate SBML models, including their MathML formulas and the SBML packages |
 
 ## How to read this book
 
@@ -44,9 +45,9 @@ example in the book between Rust and Python:
 * [How the packages fit together](packages.md) explains the crates and Python packages that make up
   Biodivine, and why the Python bindings of all libraries share one native extension. Read it if
   you want to know what `biodivine-sys` is, or if you are writing bindings yourself.
-* Each library then has its own part, which starts with a "Getting started" tour and continues
-  with chapters on specific topics, ending with its known limitations and pointers to the design
-  documentation.
+* Each library then has its own part: a tour or an introduction to the format it reads, chapters on
+  specific topics, and its known limitations. The SBML part also starts with the standard itself, so
+  that the book can be read by somebody who has never seen an SBML file.
 
 The API references are the documentation of each Rust crate (on [docs.rs](https://docs.rs)) and the
 API reference of the `biodivine` Python package.
@@ -62,4 +63,10 @@ packages
 :maxdepth: 2
 :caption: XML DOM
 xml-dom/index
+```
+
+```{toctree}
+:maxdepth: 2
+:caption: SBML
+sbml/index
 ```

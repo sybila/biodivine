@@ -13,6 +13,65 @@ publish = false
 # `path` dependencies on the submodules next to the book.
 [dependencies]
 biodivine-lib-xml-dom = { path = "../biodivine-lib-xml-dom" }
+biodivine-lib-sbml = { path = "../biodivine-lib-sbml" }
+
+# SBML's crates.io dependency must resolve to the XML DOM checkout used by the examples.
+[patch.crates-io]
+biodivine-lib-xml-dom = { path = "../biodivine-lib-xml-dom" }
+
+[[example]]
+name = "sbml_getting_started"
+path = "examples/sbml/getting_started.rs"
+test = true
+harness = false
+
+[[example]]
+name = "sbml_validation"
+path = "examples/sbml/validation.rs"
+test = true
+harness = false
+
+[[example]]
+name = "sbml_mathml"
+path = "examples/sbml/mathml.rs"
+test = true
+harness = false
+
+[[example]]
+name = "sbml_object_model"
+path = "examples/sbml/object_model.rs"
+test = true
+harness = false
+
+[[example]]
+name = "sbml_workflow"
+path = "examples/sbml/workflow.rs"
+test = true
+harness = false
+
+[[example]]
+name = "sbml_qual"
+path = "examples/sbml/qual.rs"
+test = true
+harness = false
+
+[[example]]
+name = "sbml_fbc"
+path = "examples/sbml/fbc.rs"
+test = true
+harness = false
+
+[[example]]
+name = "sbml_packages"
+path = "examples/sbml/packages.rs"
+test = true
+harness = false
+
+[[example]]
+name = "sbml_levels"
+path = "examples/sbml/levels.rs"
+test = true
+harness = false
 
 [[example]]
 name = "xml_dom_editing"

@@ -65,6 +65,22 @@ CHAPTERS = {
     "xml-dom/python-usage.md": "Using the Python package",
     "xml-dom/limitations.md": "Known limitations and gotchas",
     "xml-dom/design-notes.md": "Design notes",
+    "sbml/index.md": "Biodivine SBML",
+    "sbml/what-is-sbml.md": "What SBML is",
+    "sbml/the-object-model.md": "The object model",
+    "sbml/formulas.md": "Formulas",
+    "sbml/levels-versions-and-packages.md": "Levels, versions and packages",
+    "sbml/packages-in-practice.md": "The packages in practice",
+    "sbml/validation.md": "Validating a document",
+    "sbml/workflows/index.md": "The workflows",
+    "sbml/workflows/inspect-a-model.md": "Inspecting a model",
+    "sbml/workflows/change-and-save.md": "Changing a value and saving it",
+    "sbml/workflows/check-and-repair.md": "Checking and repairing",
+    "sbml/workflows/qualitative-model.md": "Reading a qualitative model",
+    "sbml/workflows/constraint-based-model.md": "Reading a constraint-based model",
+    "sbml/python-usage.md": "Using the Python package",
+    "sbml/limitations.md": "Known limitations",
+    "sbml/for-maintainers.md": "For maintainers",
 }
 
 #: Maximum number of characters on a line of an included example, and of a rendered code line.

@@ -24,6 +24,19 @@ assert root.last_child.local_name == "c"
 assert a.index_in_parent == 0
 # ANCHOR_END: traversal
 
+# ANCHOR: element_traversal
+# Element-only navigation skips text, comments and the other node kinds.
+mixed = xml.Document.parse(
+    "<list>\n  <item/>\n  <!-- note -->\n  <item><sub/></item>\n</list>"
+)
+items = mixed.root
+assert len(items) == 7
+assert items.child_element_count == 2
+second = items.child_element_at(1)
+assert second.parent_element == items
+assert len(items.descendant_elements()) == 3
+# ANCHOR_END: element_traversal
+
 # ANCHOR: editing
 # Structural editing is atomic and cycle-safe.
 x = document.create_element("x")

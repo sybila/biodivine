@@ -32,6 +32,33 @@ iterative, so a deeply nested document cannot overflow the stack. Python additio
 :::
 ::::
 
+When only the elements matter, as in most structured vocabularies, the element-only accessors
+skip the whitespace, comments and other node kinds: `child_elements`, `child_element_count`,
+`child_element_at` (an index among the element children), `parent_element` and
+`descendant_elements`. They do the filtering inside the document, so they also avoid creating a
+handle for every skipped node.
+
+::::{tab-set}
+:::{tab-item} Rust
+:sync: rust
+```{literalinclude} ../../examples/xml_dom/editing.rs
+:language: rust
+:start-after: ANCHOR: element_traversal
+:end-before: ANCHOR_END: element_traversal
+:dedent:
+```
+:::
+:::{tab-item} Python
+:sync: python
+```{literalinclude} ../../examples/xml_dom/editing.py
+:language: python
+:start-after: ANCHOR: element_traversal
+:end-before: ANCHOR_END: element_traversal
+:dedent:
+```
+:::
+::::
+
 ## Changing the tree
 
 Inserting, moving, replacing and removing are all one critical section on the document lock, which
@@ -113,6 +140,31 @@ content is validated on creation, and their kind is discoverable from a handle:
 :language: python
 :start-after: ANCHOR: other_nodes
 :end-before: ANCHOR_END: other_nodes
+:dedent:
+```
+:::
+::::
+
+The character data of a subtree (`text_content`) is the content of its text and CDATA nodes in
+document order; `set_text_content` replaces all children of an element with one text node, which
+is how a simple-content element such as `<name>…</name>` is edited.
+
+::::{tab-set}
+:::{tab-item} Rust
+:sync: rust
+```{literalinclude} ../../examples/xml_dom/parsing.rs
+:language: rust
+:start-after: ANCHOR: text_content
+:end-before: ANCHOR_END: text_content
+:dedent:
+```
+:::
+:::{tab-item} Python
+:sync: python
+```{literalinclude} ../../examples/xml_dom/parsing.py
+:language: python
+:start-after: ANCHOR: text_content
+:end-before: ANCHOR_END: text_content
 :dedent:
 ```
 :::
