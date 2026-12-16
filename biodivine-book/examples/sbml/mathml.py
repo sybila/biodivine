@@ -80,3 +80,19 @@ assert sbml.Cn.try_from_element(two.element).payload == "2"
 # The model still validates: the formula above is inside the subset SBML permits.
 issues = document.validate()
 assert issues.errors == [], issues
+
+# ANCHOR: logarithm
+# Set the initial value of p to the base-two logarithm of eight.
+log_model = sbml.reads("""<sbml xmlns="http://www.sbml.org/sbml/level3/version2/core"
+      level="3" version="2">
+  <model>
+    <listOfParameters><parameter id="p" constant="true"/></listOfParameters>
+    <listOfInitialAssignments><initialAssignment symbol="p">
+      <math xmlns="http://www.w3.org/1998/Math/MathML">
+        <apply><log/><logbase><cn>2</cn></logbase><cn>8</cn></apply>
+      </math>
+    </initialAssignment></listOfInitialAssignments>
+  </model>
+</sbml>""")
+assert all(issue.rule != "10218" for issue in log_model.validate())
+# ANCHOR_END: logarithm

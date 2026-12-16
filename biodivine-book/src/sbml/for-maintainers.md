@@ -18,7 +18,7 @@ through paths:
 | path | what it is | entry point of its gates |
 | --- | --- | --- |
 | `biodivine-lib-xml-dom` | the XML DOM library and its PyO3 wrapper crate | `make verify` (runs `scripts/verify.sh`) |
-| `biodivine-lib-sbml` | this library and its PyO3 wrapper crate | `make verify` (runs `scripts/verify.sh`, 21 gates) |
+| `biodivine-lib-sbml` | this library and its PyO3 wrapper crate | `make verify` (runs `scripts/verify.sh`) |
 | `biodivine-py` | the `biodivine-sys` native extension and the `biodivine` package | `make verify` (lint, develop, test, docs, MSRV) |
 | `biodivine-book` | this book: no Rust of its own beyond the examples | `make verify` (check, test, book) |
 
@@ -36,33 +36,12 @@ The layer table in [Using the Python package](python-usage.md) is the same four 
 the Python side, and [How the packages fit together](../packages.md) is the book-level chapter about
 the crates and packages they publish.
 
-## What a fresh clone sees today
+## Checking out the workspace
 
-Three things about the clone are worth knowing before the first command, because each one wastes an
-afternoon otherwise:
-
-* **The clone command in the workspace README uses SSH.** `git clone --recurse-submodules
-  git@github.com:sybila/biodivine.git` fails in a container without an SSH key, and it fails *after*
-  the root clone, leaving a half-populated checkout. The HTTPS path works without a rewrite of the
-  README:
-
-  ```sh
-  git -c url."https://github.com/".insteadOf="git@github.com:" \
-      clone --recurse-submodules https://github.com/sybila/biodivine.git
-  ```
-
-* **The published `master` of the workspace is behind this branch.** It has two submodules and no
-  `biodivine-lib-sbml`, so a fresh clone of `master` documents and tests an older workspace than the
-  one this book describes. The `sbml-integration` branch is the one that carries all four
-  repositories, and a checkout of it is what every statement in this part was measured against.
-* **The crate repository's own public branches are behind too.** Its default branch is `main`, and
-  neither `main` nor the public tip of `sbml-integration` carries the `arrays`, `comp`, `distrib`,
-  `dyn`, `groups`, `multi` or `req` module. That is why the install line on the landing page of the
-  SBML part is only a partial answer for a reader who wants [the packages in
-  practice](packages-in-practice.md): those modules exist in the checkout this book is built against,
-  not in a branch published on the forge.
-
-A fresh clone also needs the environment of the next section before any gate can link.
+Use the recursive clone command in the workspace README. An HTTPS rewrite lets Git fetch the
+submodules on machines without a GitHub SSH key. The workspace pins the release sources used by
+the examples. A standalone `biodivine-py` checkout resolves the two wrapper crates from their
+release tags and patches SBML's XML DOM dependency to the same tag as the XML DOM wrapper.
 
 ## Setting up
 
@@ -88,19 +67,18 @@ builds is a compiled artifact: a stale one silently tests the library as it was.
 
 ## The gates, and what each defends
 
-`biodivine-lib-sbml`'s `scripts/verify.sh` is the repository's one entry point. It runs 21 gate
-commands, prints each with its exit code, and reports a gate it cannot run as *skipped* rather than
+`biodivine-lib-sbml`'s `scripts/verify.sh` is the repository's one entry point. It prints each gate with its exit code, and reports a gate it cannot run as *skipped* rather than
 failed, so read the summary line and not only the exit code. The gates, grouped by what they defend:
 
 | what it defends | gates | what it needs |
 | --- | --- | --- |
 | form, lint and tests | `cargo fmt --check`, clippy in debug and release, `cargo test` in debug and release | the corpus, because the test suite feature walks it |
 | the API reference | `cargo doc` with warnings denied, twice (public items, then private ones too) | nothing |
-| the Python surface | `public_surface.py --check`, `gen_wrappers.py --check`, and the wrapper crate's own test, lint and doc trio | a built `target/doc`, and Python headers |
-| the examples | `cargo build --examples` | nothing |
+| the Python surface | `public_surface.py --check`, `gen_wrappers.py --check`, and the wrapper tests, lint, documentation and Python 3.9 stable-ABI compile check | a built `target/doc`, and Python headers |
+| the examples | `cargo build --examples` and the runnable example programs | nothing |
 | the rule table | `check_rule_ids.py`, `check_emitted_ids.py` | the coverage matrix |
 | coverage | `gen_rule_coverage_doc.py --check`, `spec_coverage.py --check`, `spec_ids_audit.py --check` | the specification checkout, passed as `SPEC=...` |
-| the corpus | the syntactic test-suite harness, the full-corpus parity script, the duplicate census | the unpacked corpus |
+| the corpus | the syntactic test-suite harness, `scripts/corpus.py check` against the recorded baseline | the unpacked corpus |
 
 The other three repositories have the same shape with fewer gates. `biodivine-lib-xml-dom` adds the
 Miri runs, which are the one gate that fails without a nightly toolchain. `biodivine-py` adds ruff,
@@ -131,12 +109,12 @@ gates are about the examples rather than about prose:
   longest rendered code line fits the column.
 * **`make python-env`** is the environment step described above.
 
-The book documents the libraries as they are checked out next to it, and `biodivine-py`'s own
-dependencies point at release tags. `make python-env` therefore builds the extension with one Cargo
-`[patch]` per library (`SYS_PATCHES` in the book's `Makefile`), which replaces the released
-dependency with the submodule beside the book, and it refuses to build when a Biodivine git dependency
-is left unpatched. **Adding a library to the book means adding its line there**, or the Python
-examples silently test a released version while the Rust ones test the checkout.
+The book's Rust examples depend on the checked-out crates. Its Cargo manifest patches
+SBML's registry XML DOM dependency to the XML DOM submodule. For Python, `make python-env`
+patches both wrapper tags and the registry XML DOM crate to those same checkouts. Cargo applies
+the registry patch in the consuming workspace. Both graphs use a single XML DOM library, so
+handles can pass directly between SBML and the XML DOM. The Python build restores the
+standalone lockfile when it exits.
 
 ## Where every number comes from
 
@@ -148,7 +126,7 @@ the repository rather than remembered:
 | how many rules a package states, and which of them the crate reports | `spec-coverage/rules.csv`, regenerated by `scripts/spec_coverage.py` from the specification checkout, rendered by `scripts/gen_rule_coverage_doc.py` |
 | what is typed, and why something is not | `docs/design/package-coverage.md`, whose rows a test pins against the crate's own tables |
 | which rules the corpus compares | `validated-rules.txt` |
-| the public Python surface | `biodivine-lib-sbml-py-sys/BINDINGS.md`, generated by `public_surface.py` from a rustdoc build |
+| the public Python surface | `biodivine-lib-sbml-py-sys/BINDINGS.md`, classification counts checked by `public_surface.py` against rustdoc |
 | the Python classes and their members | `biodivine-py/biodivine/src/biodivine/sbml/_generated.py`, generated from the built extension |
 
 The rule of the house is that a page which states a number also names the file it came from, and that
@@ -164,14 +142,14 @@ third column:
 
 | # | file | what changes | what notices a missed edit |
 | --- | --- | --- | --- |
-| 1 | `src/constants/namespaces.rs` | the namespace URL and prefix, the accepted-URL set, the two lookup functions, and the known-namespace list | the element tables panic on an unknown prefix, and a new public constant makes the bindings manifest stale |
+| 1 | `src/constants/packages.rs` and `src/constants/namespaces.rs` | the package row, published namespace URLs, and any accepted aliases | the element tables panic on an unknown prefix, and a new public constant makes the bindings manifest stale |
 | 2 | `src/constants/element.rs` | the allowed attributes, the attribute types, the required attributes and the allowed children of every element the package adds | the base-table delta test, and the corpus gates |
-| 3 | `src/constants/package_rules.rs`, `package_value_rules.rs` | one row per rule that constrains an element's attributes or a value | a row whose id the rule table does not describe fails a unit test |
+| 3 | `src/constants/element.rs`, `package_value_rules.rs` | schema rows for attributes and children, plus package value rules | a row whose id the rule table does not describe fails a unit test |
 | 4 | `src/validation/rules.rs` | one descriptor per new rule id | `check_rule_ids.py` fails on an id the specification does not define |
 | 5 | every source that emits an id | the id must be registered | `check_emitted_ids.py` fails on an unregistered emission |
 | 6 | `src/lib.rs` | one `pub mod` with its module documentation | `missing_docs` plus warnings-denied clippy |
 | 7 | `src/xml/xml_object/tests.rs` | one name per new wrapper type | the public-surface check, not the list's own count assertion |
-| 8 | the wrapper crate | regenerate `BINDINGS.md` and the generated wrappers (`make bindings WRITE=1`) | the two `--check` gates |
+| 8 | the wrapper crate | check or update the binding inventory and regenerate wrappers (`make bindings WRITE=1`) | the two `--check` gates |
 | 9 | `biodivine-py` | regenerate `_generated.py` from a built extension | `gen_sbml_module.py --check`, which the Python test suite runs |
 | 10 | `docs/design/specification.md`, `decisions.md` | the package table and any design note | only structure: both are compiled into rustdoc, so a wrong sentence passes |
 | 11 | `docs/design/rule-coverage.md` and `spec-coverage/` | regenerate (`make coverage`) | the coverage `--check` gates |
@@ -179,10 +157,8 @@ third column:
 | 13 | this book | a section for the package, and its example | only structure: the chapter registry, the anchors and the Sphinx build all pass on a wrong sentence |
 | 14 | the crate's tests | a test per new type and rule | nothing specific: the gates run whatever tests exist |
 
-Two rows deserve emphasis because they are the ones the gates do *not* catch. **A namespace
-registered with nothing behind it** passes all 21 gates: nothing compares the known-namespace list
-against the element tables, so a half-registered package is silent. **A wrong sentence in either
-documentation tree** passes too: the gates check that a link resolves, not that a claim is true.
+Review the new namespace against its schema rows, then run a fixture through the typed API and
+validation. Check the examples and coverage claims against the specification and the crate.
 
 What a package addition buys is worth stating as well, because it is not data preservation: reading,
 editing and writing a document of an untyped package already keeps every element, attribute and text
@@ -235,7 +211,7 @@ The parts a package needs are four:
 
 A package that adds content to a document it is asked to edit also has to *activate* itself, which is
 `Sbml::activate_package(namespace)` in Rust and `document.activate_package(prefix, url)` in Python.
-That call declares the package's namespace and records the package as required, which is what makes
+That call declares the package's namespace and adds its `required` attribute, which is what makes
 the document valid after the edit.
 
 The one thing a package cannot do is be written in Python: the rule machinery is reachable from Python

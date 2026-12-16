@@ -47,7 +47,8 @@ fn main() {
     // A *library lint* is a diagnostic of this library rather than a rule of the
     // specification.
     assert_eq!(issue.kind(), RuleKind::SpecRule);
-    println!("{}", issue.message());
+    assert!(issue.to_string().contains(&issue.location()));
+    println!("{issue}");
     // ANCHOR_END: report
 
     // ANCHOR: severities
@@ -61,10 +62,8 @@ fn main() {
 
     // ANCHOR: not-validated
     // The walk skips a subtree whose *type check* failed, because the typed
-    // accessors of that subtree would be unsafe; it reports one issue for the
-    // subtree instead. A report without such an issue means that every object of
-    // the document was walked, which is what a test wants to know before it trusts
-    // the rest of the report.
+    // accessors of that subtree would be unsafe. A report names each skipped
+    // subtree at its root.
     let not_validated = issues.iter().filter(|it| it.is_not_validated()).count();
     assert_eq!(not_validated, 0);
     // ANCHOR_END: not-validated

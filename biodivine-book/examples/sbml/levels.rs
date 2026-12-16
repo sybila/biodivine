@@ -97,6 +97,16 @@ fn main() {
             .or_else(|| compartment.name().get())
             .expect("a compartment has an identifier or a name");
         assert_eq!(label, "cell");
+
+        // Level 2 models open normally and carry an informational coverage lint.
+        let issues = document.validate().expect("no cancellation");
+        let partial = issues
+            .iter()
+            .find(|it| it.rule() == "partially-checked-level");
+        assert_eq!(partial.is_some(), name.starts_with("l2"));
+        if let Some(issue) = partial {
+            assert_eq!(issue.severity(), SbmlIssueSeverity::Info);
+        }
     }
     // ANCHOR_END: resolve
 

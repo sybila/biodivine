@@ -14,7 +14,8 @@ model = document.model
 
 # ANCHOR: bounds
 # A flux bound is not a number: it is the identifier of a parameter of the model, which
-# is what lets a model state a bound once and use it on many reactions.
+# is what lets a model state a bound once and use it on many reactions. The
+# parameter lookup stays within the model that holds the reaction.
 reaction = model.reactions[0]
 bounded = sbml.FbcReaction.try_cast_from_super(reaction)
 lower = bounded.lower_flux_bound

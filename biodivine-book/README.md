@@ -14,6 +14,7 @@ the Python examples run against the `biodivine` package built from the `biodivin
 | --- | --- |
 | [`src/index.md`](src/index.md) | the landing page: what Biodivine is and how to read the book |
 | [`src/installation.md`](src/installation.md), [`src/packages.md`](src/packages.md) | installing the libraries, and how the crates and Python packages fit together |
+| [`src/sbml/`](src/sbml) | the SBML part, from object model and validation to package workflows |
 | [`src/xml-dom/`](src/xml-dom) | the XML DOM part (`biodivine-lib-xml-dom`, `biodivine.xml_dom`): a getting-started tour, one chapter per topic, the known limitations and the design notes |
 | [`examples/<library>/`](examples) | the examples the chapters include: `<name>.rs` (the Cargo example `<library>_<name>`) and its Python twin `<name>.py` |
 | [`tests/test_examples.py`](tests/test_examples.py) | runs every Python example, and the Python code blocks of the book-level pages and the library READMEs |
@@ -43,21 +44,15 @@ examples would silently test different code than the Rust examples, which use `p
 `make python-env` therefore overrides those dependencies for the duration of the build, without
 editing `biodivine-py`:
 
-* `SYS_PATCHES` in the [`Makefile`](Makefile) holds one Cargo `[patch]` per library, passed to
-  `maturin develop` as `--config 'patch."<git URL>".<crate>.path="<submodule>"'`. A `[patch]`
-  replaces every use of a crate from the given source with another copy of it; here, the git
-  dependency becomes the `_sys` crate of the submodule next to the book (and with it, the library
-  crate, which the `_sys` crate depends on through a `path`).
-* Cargo writes the patched sources into `biodivine-py/Cargo.lock`. The build runs between a backup
-  and a restore of that file, so the `biodivine-py` checkout stays unchanged, also when the build
-  fails.
-* Before building, it checks that the patched lock file contains no git dependency on a
-  `sybila/` repository, so a library that is added to `biodivine-py` without a line in
-  `SYS_PATCHES` fails the build instead of being tested in its released version. Adding a library
-  to the book means adding its line, following the existing one.
-
-The build output shows the result: every `biodivine-lib-*` crate is compiled from a path in this
-workspace, not from `https://github.com/sybila/...`.
+* `SYS_PATCHES` in the [Makefile](Makefile) redirects both tagged wrapper crates and the
+  registry XML DOM library to the sibling submodules. The book’s Rust manifest applies the
+  corresponding registry patch. In both builds, SBML uses the same XML DOM crate as the reader
+  uses directly, so their Rust and Python handles can be exchanged.
+* Cargo records the local sources in `biodivine-py/Cargo.lock` during the Python build.
+  The recipe restores the standalone lockfile on exit, including when metadata or the wheel
+  build fails.
+* Before building, the recipe checks the resolved lockfile for any remaining Git sources from
+  Sybila. Add a patch when introducing a wrapper from a new Biodivine repository.
 
 ## Writing a chapter
 

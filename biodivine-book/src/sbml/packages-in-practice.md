@@ -72,8 +72,9 @@ what it is.
 
 Two things about this package are worth knowing before you rely on it. The library types the
 **Version 2** element set, and Version 1's `listOfFluxBounds` has no typed objects; and the flux
-bounds of a reaction are read as identifiers, so resolving them against the parameter table is the
-caller's step, exactly as the example does it.
+bounds of a reaction refer to parameter identifiers. Rust's typed reference view resolves each
+bound within the containing model. The Python example looks up the identifier in that model's
+parameter list.
 
 ## qual: qualitative models
 
@@ -107,12 +108,17 @@ A qualitative species is placed in a compartment like any other species, which i
 mix the two kinds. [The workflow on qualitative models](workflows/qualitative-model.md) is where the
 transitions and their formulas are read.
 
+The qual accessors `qual_id` and `qual_name` read the package identity. The inherited `id`
+and `name` see the same attributes on classes that declare them. Version 1 uses the package
+prefix, while Level 3 Version 2 also accepts unprefixed identity attributes. Edits preserve
+the spelling already present in the file.
+
 ## comp: hierarchical models
 
 The Hierarchical Model Composition package is what turns several models into one. A composed document
 holds its *model definitions* beside the model, and its *submodels* instantiate them; a submodel may
 also expose ports, delete components of the definition it brings in, or replace one component with
-another. The library resolves the identifiers, which is what the example does by hand:
+another. The example matches a submodel’s identifier against the definitions in the document:
 
 ::::{tab-set}
 :::{tab-item} Rust
@@ -235,14 +241,14 @@ and the reason `layout:required` is always `false`.
 Other packages have typed objects in this library as well. They are smaller, or narrower, than the
 ones above, and each has a section of its own on the crate's package coverage page, which is
 `biodivine-lib-sbml/docs/design/package-coverage.md` in a checkout of the crate and is published with
-the crate documentation once the crate is released:
+the crate documentation:
 
 | package | what it adds | its section |
 | --- | --- | --- |
-| arrays | dimensions and index formulas, which make an object an array of values | [#package-arrays](https://docs.rs/biodivine-lib-sbml/latest/biodivine_lib_sbml/documentation/package_coverage/index.html#package-arrays) |
-| distrib | uncertainty on a value, and the statistics that describe a distribution | [#package-distrib](https://docs.rs/biodivine-lib-sbml/latest/biodivine_lib_sbml/documentation/package_coverage/index.html#package-distrib) |
-| dyn | references that an event applies to, and the spatial components of a compartment | [#package-dyn](https://docs.rs/biodivine-lib-sbml/latest/biodivine_lib_sbml/documentation/package_coverage/index.html#package-dyn) |
-| req | a statement that another package changes the mathematics of an object, and whether the object is usable without it | [#package-req](https://docs.rs/biodivine-lib-sbml/latest/biodivine_lib_sbml/documentation/package_coverage/index.html#package-req) |
+| arrays | dimensions and index formulas, which make an object an array of values | [#package-arrays](https://docs.rs/biodivine-lib-sbml/0.2.1/biodivine_lib_sbml/documentation/package_coverage/index.html#package-arrays) |
+| distrib | uncertainty on a value, and the statistics that describe a distribution | [#package-distrib](https://docs.rs/biodivine-lib-sbml/0.2.1/biodivine_lib_sbml/documentation/package_coverage/index.html#package-distrib) |
+| dyn | references that an event applies to, and the spatial components of a compartment | [#package-dyn](https://docs.rs/biodivine-lib-sbml/0.2.1/biodivine_lib_sbml/documentation/package_coverage/index.html#package-dyn) |
+| req | a statement that another package changes the mathematics of an object, and whether the object is usable without it | [#package-req](https://docs.rs/biodivine-lib-sbml/0.2.1/biodivine_lib_sbml/documentation/package_coverage/index.html#package-req) |
 
 The packages the library does not type are these, and a document that declares one of them is still
 read, edited and written correctly: **render**, the drawing instructions of a diagram; **spatial**, a

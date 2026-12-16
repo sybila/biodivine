@@ -19,7 +19,8 @@ Python (the library is the `xml_dom` module of the `biodivine` package):
 pip install biodivine
 ```
 
-[Installation](../installation.md) explains how to build the Python package from source instead.
+[Installation](../installation.md) has the supported versions and source-build instructions for the
+examples in this book.
 
 ## Build a document
 

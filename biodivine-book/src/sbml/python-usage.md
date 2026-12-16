@@ -10,10 +10,11 @@ does not repeat the API: it is about the things that are only true of the Python
 ## Install
 
 ```sh
-pip install biodivine
+pip install 'biodivine>=0.2.0'
 ```
 
-The package ships the compiled extension, so nothing else is needed. To build it from source, see
+The package installs the compiled extension as an exact-version dependency. During release
+preparation, use the source checkout described in
 [Installation](../installation.md); the module is the `sbml` part of the `biodivine` package, and the
 native extension it sits on is `biodivine_sys.sbml` (you never need to import the latter).
 
@@ -89,12 +90,18 @@ findings (`errors`, `warnings`) and it says whether the document is valid (`is_v
 follows the container convention: a report is true when it is *not empty*, so `if report:` asks
 whether there is any finding at all.
 
+To locate a validation finding, read `issue.location` or print the issue. For package declarations,
+`declared_package_prefix(*sbml.NS_FBC)` returns the prefix used in the file.
+`declares_any_package_version(*sbml.NS_FBC)` accepts any published FBC version.
+`declares_modelled_package(*sbml.NS_FBC)` checks the modeled version at its conventional prefix.
+
 ## Errors
 
 Every failure is an exception that derives from `SbmlError`: `SbmlXmlError` (not well-formed XML,
 which includes a document with no root element), `SbmlIoError` (the file could not be read or
 written), `SbmlCancelledError` (the operation was interrupted) and `SbmlValidationError` (a strict
-validation that found an error, carrying the `issues`). The hierarchy also declares
+validation that found an error, carrying the `issues`). A document that exceeds
+`MAX_DOCUMENT_DEPTH` raises `SbmlNestingDepthError` during validation. The hierarchy also declares
 `SbmlUnsupportedLevelError`, which nothing raises today: a document of a level the library does not
 model reads, and the `unmodelled-level` lint is what tells you about it (see [Levels, versions and
 packages](levels-versions-and-packages.md)). `SbmlDocumentError` is declared for the same reason and

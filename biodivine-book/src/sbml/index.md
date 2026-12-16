@@ -5,20 +5,10 @@ know what is inside it, change something in it, or check that it is correct. Thi
 teaches you the format and the library that reads it at the same time, so that the file stops being
 a wall of tags and the library stops being a list of functions.
 
-The library is a Rust crate (`biodivine-lib-sbml`) with a Python package on top of it
-(`biodivine.sbml`). In Python it is one command, `pip install biodivine`. In Rust the crate is not
-published on crates.io yet, so a project depends on it through git:
-
-```toml
-[dependencies]
-biodivine-lib-sbml = { git = "https://github.com/sybila/biodivine-lib-sbml" }
-```
-
-An unpinned git dependency follows that repository's default branch, and the branch is behind the
-checkout this book is built against: it has no `arrays`, `comp`, `distrib`, `dyn`, `groups`, `multi`
-or `req` module, so the package sections of [The packages in practice](packages-in-practice.md) and
-the workflows that read those packages need the checkout this book documents rather than the
-published branch. [For maintainers](for-maintainers.md) states which branches are behind.
+Add the Rust crate with `cargo add biodivine-lib-sbml@0.2.1`. The library's Python API is
+`biodivine.sbml`. The standalone Python checkout pins the Rust wrapper tags used in this
+book. See the [SBML API reference](https://docs.rs/biodivine-lib-sbml/0.2.1/biodivine_lib_sbml/)
+for the Rust modules and validation coverage.
 
 [Installation](../installation.md) is the book-level page for both, including how to build the Python
 package from source. Every example in this part is shown twice, in Rust and in Python, with a switch

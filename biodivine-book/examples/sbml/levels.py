@@ -82,6 +82,13 @@ for name, source in [
     # label of a compartment is whichever of the two the document uses.
     compartment = compartments[0]
     assert (compartment.id or compartment.name) == "cell"
+
+    # Level 2 models open normally and carry an informational coverage lint.
+    partial = [
+        issue for issue in document.issues if issue.rule == "partially-checked-level"
+    ]
+    assert bool(partial) == (document.level == 2)
+    assert all(issue.severity is sbml.Severity.INFO for issue in partial)
 # ANCHOR_END: resolve
 
 # ANCHOR: unmodelled

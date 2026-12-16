@@ -113,4 +113,24 @@ fn main() {
         .count();
     assert_eq!(errors, 0, "{issues:?}");
     let _ = Species::new_empty(document_element);
+
+    // ANCHOR: logarithm
+    // Set the initial value of p to the base-two logarithm of eight.
+    let log_model = Sbml::read_str(
+        r#"<sbml xmlns="http://www.sbml.org/sbml/level3/version2/core"
+      level="3" version="2">
+  <model>
+    <listOfParameters><parameter id="p" constant="true"/></listOfParameters>
+    <listOfInitialAssignments><initialAssignment symbol="p">
+      <math xmlns="http://www.w3.org/1998/Math/MathML">
+        <apply><log/><logbase><cn>2</cn></logbase><cn>8</cn></apply>
+      </math>
+    </initialAssignment></listOfInitialAssignments>
+  </model>
+</sbml>"#,
+    )
+    .expect("well-formed XML");
+    let report = log_model.validate().expect("no cancellation trigger");
+    assert!(report.iter().all(|issue| issue.rule() != "10218"));
+    // ANCHOR_END: logarithm
 }

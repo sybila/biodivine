@@ -15,6 +15,10 @@ publish = false
 biodivine-lib-xml-dom = { path = "../biodivine-lib-xml-dom" }
 biodivine-lib-sbml = { path = "../biodivine-lib-sbml" }
 
+# SBML's crates.io dependency must resolve to the XML DOM checkout used by the examples.
+[patch.crates-io]
+biodivine-lib-xml-dom = { path = "../biodivine-lib-xml-dom" }
+
 [[example]]
 name = "sbml_getting_started"
 path = "examples/sbml/getting_started.rs"

@@ -41,7 +41,8 @@ assert issue.severity is sbml.Severity.ERROR
 # A *library lint* is a diagnostic of this library rather than a rule of the
 # specification.
 assert issue.kind is sbml.RuleKind.SPEC_RULE
-print(issue.message)
+assert issue.location in str(issue)
+print(issue)
 # ANCHOR_END: report
 
 # ANCHOR: severities
@@ -54,9 +55,7 @@ assert len(issues.warnings) == 0
 
 # ANCHOR: not-validated
 # The walk skips a subtree whose *type check* failed, because the typed accessors of
-# that subtree would be unsafe; it reports one issue for the subtree instead. A
-# report without such an issue means that every object of the document was walked,
-# which is what a test wants to know before it trusts the rest of the report.
+# that subtree would be unsafe. A report names each skipped subtree at its root.
 not_validated = [issue for issue in issues if issue.is_not_validated]
 assert not_validated == []
 # ANCHOR_END: not-validated

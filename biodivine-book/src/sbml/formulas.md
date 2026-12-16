@@ -203,11 +203,29 @@ it. One argument: the trigonometric and hyperbolic operators above, and `abs`, `
 `minus` and `root`. Any number, including none: the relational operators, `plus`, `times`, `max`,
 `min`, `and`, `or` and `xor`.
 
-`log` is in the one-argument group in the library, so a formula that writes a `logbase` child is
-reported as a violation of rule 10218 even though the specification permits the child. A formula of
-that shape is read and written correctly, and the tree it becomes keeps the `logbase` among the
-children of the application; it is only the report that is wrong, and the entry for it is in [Known
-limitations](limitations.md).
+A `log` application takes one argument and can include a `logbase` qualifier. The validator
+counts the argument independently of the qualifier. This example checks a base-two logarithm.
+
+::::{tab-set}
+:::{tab-item} Rust
+:sync: rust
+```{literalinclude} ../../examples/sbml/mathml.rs
+:language: rust
+:start-after: ANCHOR: logarithm
+:end-before: ANCHOR_END: logarithm
+:dedent:
+```
+:::
+:::{tab-item} Python
+:sync: python
+```{literalinclude} ../../examples/sbml/mathml.py
+:language: python
+:start-after: ANCHOR: logarithm
+:end-before: ANCHOR_END: logarithm
+:dedent:
+```
+:::
+::::
 
 ## What you can do now
 

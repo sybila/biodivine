@@ -54,29 +54,13 @@ formula:
 * a **qualitative model's** transitions are read as inputs, outputs and formulas, and nothing
   computes the next state of the network.
 
-## Where a check is known to be wrong
+## Validation coverage
 
-Four places are worth knowing before you trust a report, because the library's behaviour there is
-either narrower or wider than the specification:
-
-* **A rule target that is over-determined is not reported.** The specification states, in its
-  appendix on model consistency, that a symbol assigned by a rule must not also be assigned
-  elsewhere: a parameter targeted by an assignment rule must not be `constant`, and a species
-  targeted by a rate rule must not have `boundaryCondition="true"`. Those statements are
-  recommendations for model consistency rather than validation rules, and this library does not
-  report them: a document with either of those pairs validates with no issues.
-* **A logarithm with a base is reported as a violation.** Rule 10218 counts the arguments of every
-  operator of the MathML subset. The subset permits a `log` to carry a `logbase` child, which makes
-  it a two-argument application, and the library counts `log` as a one-argument operator, so such a
-  formula is reported as `10218` even though the specification allows it. The formula is read
-  correctly and written back unchanged.
-* **A transition's identifier is read under its own name.** The qual package identifies a
-  transition with a `qual:id` attribute, which is not the core `id` attribute, so the typed accessors
-  spell it `qual_id()` in Rust and `qual_id` in Python (`qual_name` for `qual:name`). Reading
-  `transition.id` returns the core attribute, which a transition normally does not carry, so it is
-  `None` by design rather than by omission.
-* **A warning is not a severity you will meet.** The report can carry three severities, and every
-  rule this library checks is an error or an info.
+The validator checks the specification rules listed in the
+[rule coverage reference](https://docs.rs/biodivine-lib-sbml/0.2.1/biodivine_lib_sbml/documentation/rule_coverage/index.html).
+For example, the report does not determine whether the system of rules and equations in a model
+is overdetermined. Level 2 reports include `partially-checked-level` to flag their narrower rule
+coverage. Documents deeper than `MAX_DOCUMENT_DEPTH` are rejected at validation time.
 
 ## What a clean report does not mean
 

@@ -8,7 +8,9 @@ uses. In Python, all libraries are submodules of one package, `biodivine`.
 Add the crate of the library you need, for example the XML DOM:
 
 ```sh
-cargo add biodivine-lib-xml-dom
+cargo add biodivine-lib-xml-dom@0.2.0
+# For SBML projects:
+cargo add biodivine-lib-sbml@0.2.1
 ```
 
 The crates have no Python code in them and no dependency on a Python interpreter.
@@ -27,6 +29,9 @@ import biodivine.xml_dom as xml
 
 document = xml.Document.parse("<root/>")
 ```
+
+SBML and the XML DOM features used in the latest examples require `biodivine` 0.2.0.
+If that version is still pending on PyPI, build the packages from the workspace checkout.
 
 ### Building from source
 

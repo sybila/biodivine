@@ -8,7 +8,7 @@ use biodivine_lib_sbml::Sbml;
 use biodivine_lib_sbml::constraint::{
     FbcReaction, FbcSpecies, FbcType, FluxObjective, GeneProduct, Objective,
 };
-use biodivine_lib_sbml::core::Reaction;
+use biodivine_lib_sbml::core::{Parameter, Reaction};
 use biodivine_lib_sbml::xml::{
     OptionalXmlChild, OptionalXmlProperty, RequiredXmlChild, RequiredXmlProperty,
     XmlSupertype,
@@ -26,24 +26,11 @@ fn main() {
     // which is what lets a model state a bound once and use it on many reactions.
     let reaction: Reaction = model.reactions().get().expect("reactions").get(0);
     let bounded: FbcReaction = reaction.try_downcast().expect("an FBC model");
-    let lower = bounded
-        .lower_flux_bound()
-        .get()
-        .expect("the reaction is bounded");
-    let upper = bounded
-        .upper_flux_bound()
-        .get()
-        .expect("the reaction is bounded");
-
-    let parameters = model.parameters().get().expect("the model has parameters");
-    let value = |id: &str| {
-        parameters
-            .iter()
-            .find(|it| it.id().get().as_str() == id)
-            .and_then(|it| it.value().get())
-    };
-    assert_eq!(value(lower.as_str()), Some(0.0));
-    assert_eq!(value(upper.as_str()), Some(f64::INFINITY));
+    // Resolve each reference in the containing model to its typed parameter.
+    let lower: Parameter = bounded.lower_flux_bound().resolve().expect("lower bound");
+    let upper: Parameter = bounded.upper_flux_bound().resolve().expect("upper bound");
+    assert_eq!(lower.value().get(), Some(0.0));
+    assert_eq!(upper.value().get(), Some(f64::INFINITY));
 
     // The package also says what a species is made of, which is what makes a
     // stoichiometric matrix out of the reactions.

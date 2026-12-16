@@ -63,6 +63,10 @@ Validating it is one call, and the report is the result:
 The message names the object and the model it belongs to, because a report that says *what* is wrong
 without saying *where* is not much use on a document with a thousand species.
 
+Printing an issue includes its rule, severity, readable location, and message. Use
+`issue.location()` in Rust or `issue.location` in Python to display only the path. Identifiers
+or sibling positions help distinguish elements with the same tag.
+
 ## Severities and kinds
 
 A finding has one of three severities: `Error`, `Warning` or `Info`, which is the API's spelling of
@@ -106,8 +110,10 @@ When the type check of a subtree fails, the walk skips that subtree, because the
 inside it would read attributes that may not be there, and it reports one issue for the subtree
 instead.
 
-That is why every report is worth reading to the end: a report *without* such an issue is the
-stronger statement, because it means every object of the document was actually walked.
+Read coverage lints alongside the errors. `not-validated` identifies a skipped subtree.
+`partially-checked-level` identifies a Level 2 document, and `unmodelled-level` and
+`unmodelled-package` identify content outside the typed validator’s coverage. A document beyond
+the validation depth limit raises an error before the walk runs.
 
 ::::{tab-set}
 :::{tab-item} Rust

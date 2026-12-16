@@ -617,6 +617,10 @@ program that holds two of them sees: an object is a **view of an element of the 
 copy of it. Reading through it reads the document, writing through it writes the document, and two
 objects for the same element see each other's edits.
 
+Typed lists expose the children that match their item type. Foreign elements remain visible
+through the underlying XML element. In Rust, a child slot accepts a detached replacement.
+To move a child between slots, clear it from its original slot before setting the destination.
+
 ## Compartments, species and parameters
 
 These three are the nouns of a model. A **compartment** is a volume, an area or a point that the

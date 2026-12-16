@@ -8,16 +8,14 @@ BIODIVINE_PY := $(CURDIR)/../biodivine-py
 
 # `biodivine-py` depends on the `_sys` crate of every library through git, pinned to a release tag,
 # but the book documents the libraries as they are checked out in this workspace. `python-env`
-# therefore builds the extension with one Cargo `[patch]` per library, given on the command line,
-# which replaces that git dependency with the library's submodule next to the book. A new library
-# needs a line here; `python-env` fails if a git dependency on a Biodivine repository is left
-# unpatched. See "Python examples and the checked-out libraries" in README.md.
+# therefore builds the extension with Cargo patches for both wrappers and the XML DOM library.
+# `python-env` fails if a git dependency on a Biodivine repository is left unpatched.
+# See "Python examples and the checked-out libraries" in README.md.
 WORKSPACE := $(abspath $(CURDIR)/..)
 SYS_PATCHES := \
-	--config 'patch."https://github.com/sybila/biodivine-lib-xml-dom".biodivine-lib-xml-dom-py-sys.path="$(WORKSPACE)/biodivine-lib-xml-dom/biodivine-lib-xml-dom-py-sys"'
-# Cargo records patched sources in the lock file of `biodivine-py`. The build runs between a backup
-# and a restore of that file, so that the `biodivine-py` checkout is left unchanged.
-LOCK_BACKUP := $(VENV)/biodivine-py.Cargo.lock
+	--config 'patch."https://github.com/sybila/biodivine-lib-xml-dom".biodivine-lib-xml-dom-py-sys.path="$(WORKSPACE)/biodivine-lib-xml-dom/biodivine-lib-xml-dom-py-sys"' \
+	--config 'patch."https://github.com/sybila/biodivine-lib-sbml".biodivine-lib-sbml-py-sys.path="$(WORKSPACE)/biodivine-lib-sbml/biodivine-lib-sbml-py-sys"' \
+	--config 'patch.crates-io.biodivine-lib-xml-dom.path="$(WORKSPACE)/biodivine-lib-xml-dom"'
 
 # macOS 27's loader rejects extension modules processed by the system `strip`, which the release
 # profile runs by default, so the locally built extension is not stripped.
@@ -33,15 +31,16 @@ help:
 python-env:
 	test -x $(PYTHON) || python3 -m venv $(VENV)
 	$(PYTHON) -m pip install maturin -r requirements.txt
-	cd $(BIODIVINE_PY)/biodivine-py-sys || exit 1; \
-	cp ../Cargo.lock $(LOCK_BACKUP); \
+	cd "$(BIODIVINE_PY)/biodivine-py-sys" || exit 1; \
+	backup=$$(mktemp "$(VENV)/biodivine-py.Cargo.lock.XXXXXX") || exit 1; \
+	cp -p ../Cargo.lock "$$backup" || { rm "$$backup"; exit 1; }; \
+	trap 'mv "$$backup" ../Cargo.lock || exit 1' EXIT; \
+	trap 'exit 1' HUP INT TERM; \
 	cargo metadata --format-version 1 $(SYS_PATCHES) > /dev/null || exit 1; \
 	if grep 'source = "git+https://github.com/sybila/' ../Cargo.lock; then \
-		echo "The git dependencies above are not patched; add them to SYS_PATCHES."; status=1; \
-	else \
-		$(DEVELOP_ENV) $(VENV)/bin/maturin develop --release $(SYS_PATCHES); status=$$?; \
+		echo "The git dependencies above are not patched; add them to SYS_PATCHES."; exit 1; \
 	fi; \
-	cp $(LOCK_BACKUP) ../Cargo.lock; rm $(LOCK_BACKUP); exit $$status
+	$(DEVELOP_ENV) $(VENV)/bin/maturin develop --release $(SYS_PATCHES)
 	$(PYTHON) -m pip install --no-deps -e $(BIODIVINE_PY)/biodivine
 
 test: test-rust test-python
