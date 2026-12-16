@@ -85,6 +85,10 @@ built by accident.
 :::
 ::::
 
+In Rust, the [`math::infix` module](https://docs.rs/biodivine-lib-sbml/0.3.0/biodivine_lib_sbml/math/infix/)
+parses supported expressions such as `k * S` into MathML and prints MathML back to text. Check the
+printer's `is_losslessly_editable()` flag before using its output for round-trip editing.
+
 ## Attaching it to the model
 
 A formula hangs on a `<math>` child of a kinetic law, a rule, a constraint, an event assignment, a

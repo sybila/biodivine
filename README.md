@@ -29,9 +29,10 @@ Python class no matter which library's bindings use it, and builds the documente
 package on top of it, with one submodule per library. The book's chapter
 [How the packages fit together](biodivine-book/src/packages.md) explains the layers in detail.
 
-The SBML Workbench is an application rather than a library: it takes `biodivine-lib-sbml` and its
-WebAssembly binding layer from a release tag, has no Python side, and is checked and deployed by
-its own workflows (its `README.md` describes them).
+The [SBML Workbench](https://biodivine.fi.muni.cz/workbench/latest/) runs in the browser. It
+builds `biodivine-lib-sbml` and its WebAssembly bindings from a release tag. The
+[Workbench repository](https://github.com/sybila/biodivine-sbml-workbench) runs its browser tests
+and deploys the app.
 
 Repositories normally depend on each other through versions or git revisions. When a change spans
 several repositories, the dependencies can temporarily point at the submodules through `path`

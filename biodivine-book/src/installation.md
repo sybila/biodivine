@@ -10,7 +10,7 @@ Add the crate of the library you need, for example the XML DOM:
 ```sh
 cargo add biodivine-lib-xml-dom@0.2.0
 # For SBML projects:
-cargo add biodivine-lib-sbml@0.2.1
+cargo add biodivine-lib-sbml@0.3.0
 ```
 
 The crates have no Python code in them and no dependency on a Python interpreter.
@@ -30,13 +30,15 @@ import biodivine.xml_dom as xml
 document = xml.Document.parse("<root/>")
 ```
 
-The examples use the SBML and XML DOM APIs introduced in `biodivine` 0.2.0.
+The examples use the SBML and XML DOM APIs introduced in `biodivine` 0.2.0. That Python release
+bundles SBML 0.2.1. The workspace builds the book against SBML 0.3.0 in both languages.
 
 ### Building from source
 
 The Python packages are built from the [`biodivine-py`](https://github.com/sybila/biodivine-py)
-repository. Check out its `v0.2.0` tag and run these commands with a Rust toolchain and a Python
-development environment:
+repository. Use the checkout from the workspace for the library versions used by the book, or
+check out the `v0.2.0` tag to rebuild the Python release. Run these commands with a Rust
+toolchain and a Python development environment:
 
 ```sh
 make venv       # .venv with maturin, pytest and the documentation tools

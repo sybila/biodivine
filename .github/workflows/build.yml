@@ -1,12 +1,8 @@
 name: build
 
-# Checks that the repositories of the workspace, at the commits this repository pins, still work
-# together, and builds the book. The repositories run their full test suites in their own CI; here,
-# each one gets a basic check (lints and tests at the pinned commit), and the book checks the
-# combination: its Rust examples use the library submodules through `path` dependencies, and its
-# Python examples (together with the test suite of `biodivine-py`) run against an extension built
-# from those same submodules.
-#
+# Checks the pinned Rust libraries, Python bindings, and Workbench, then verifies that the
+# libraries work together through the book's examples and the Python test suite.
+
 # Runs on every push except to `feat/*`, `fix/*` and `chore/*` branches (which are checked through
 # their pull requests), on every pull request, and as the first stage of the release workflow, which
 # publishes the `book` artifact.
@@ -31,13 +27,12 @@ env:
   RUST_LINT_VERSION: "1.99.0"
 
 jobs:
-  # A basic check of every submodule at its pinned commit, as a dependent repository would see it:
-  # `biodivine-py` builds against the library releases it names, not against the submodules.
+  # Check the Rust and Python repositories at their pinned commits using their own manifests.
   submodule:
     strategy:
       fail-fast: false
       matrix:
-        repository: [biodivine-lib-xml-dom, biodivine-py]
+        repository: [biodivine-lib-xml-dom, biodivine-lib-sbml, biodivine-py]
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -54,9 +49,49 @@ jobs:
         with:
           toolchain: ${{ env.RUST_LINT_VERSION }}
           components: rustfmt, clippy
-      - run: cargo fmt --check
+      - run: cargo fmt --all -- --check
       - run: cargo clippy --workspace --all-targets -- -D warnings
       - run: cargo test --workspace
+
+  # Check the pinned application against its released Wasm dependencies. Workbench's own CI
+  # also exercises the browser, accessibility, and timing suites.
+  workbench:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: biodivine-sbml-workbench
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ env.RUST_LINT_VERSION }}
+          targets: wasm32-unknown-unknown
+          components: rustfmt, clippy
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-pack
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: biodivine-sbml-workbench/web/package-lock.json
+      - name: Check Wasm formatting and lints
+        working-directory: biodivine-sbml-workbench/wasm
+        run: |
+          cargo fmt --check
+          cargo clippy --target wasm32-unknown-unknown --locked -- -D warnings
+      - name: Build the Wasm module
+        run: scripts/build-wasm.sh
+      - name: Test and build the application
+        working-directory: biodivine-sbml-workbench/web
+        run: |
+          npm ci
+          npm run typecheck
+          npm test
+          npm run build
+          node ../scripts/check-budgets.mjs
 
   # Every check of the book (`make verify`: its structure, every Rust and Python example, and the
   # HTML build), plus the Python test suite of `biodivine-py` against the checked-out libraries. The

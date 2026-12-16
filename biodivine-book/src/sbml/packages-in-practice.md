@@ -245,10 +245,10 @@ the crate documentation:
 
 | package | what it adds | its section |
 | --- | --- | --- |
-| arrays | dimensions and index formulas, which make an object an array of values | [#package-arrays](https://docs.rs/biodivine-lib-sbml/0.2.1/biodivine_lib_sbml/documentation/package_coverage/index.html#package-arrays) |
-| distrib | uncertainty on a value, and the statistics that describe a distribution | [#package-distrib](https://docs.rs/biodivine-lib-sbml/0.2.1/biodivine_lib_sbml/documentation/package_coverage/index.html#package-distrib) |
-| dyn | references that an event applies to, and the spatial components of a compartment | [#package-dyn](https://docs.rs/biodivine-lib-sbml/0.2.1/biodivine_lib_sbml/documentation/package_coverage/index.html#package-dyn) |
-| req | a statement that another package changes the mathematics of an object, and whether the object is usable without it | [#package-req](https://docs.rs/biodivine-lib-sbml/0.2.1/biodivine_lib_sbml/documentation/package_coverage/index.html#package-req) |
+| arrays | dimensions and index formulas, which make an object an array of values | [#package-arrays](https://docs.rs/biodivine-lib-sbml/0.3.0/biodivine_lib_sbml/documentation/package_coverage/index.html#package-arrays) |
+| distrib | uncertainty on a value, and the statistics that describe a distribution | [#package-distrib](https://docs.rs/biodivine-lib-sbml/0.3.0/biodivine_lib_sbml/documentation/package_coverage/index.html#package-distrib) |
+| dyn | references that an event applies to, and the spatial components of a compartment | [#package-dyn](https://docs.rs/biodivine-lib-sbml/0.3.0/biodivine_lib_sbml/documentation/package_coverage/index.html#package-dyn) |
+| req | a statement that another package changes the mathematics of an object, and whether the object is usable without it | [#package-req](https://docs.rs/biodivine-lib-sbml/0.3.0/biodivine_lib_sbml/documentation/package_coverage/index.html#package-req) |
 
 The packages the library does not type are these, and a document that declares one of them is still
 read, edited and written correctly: **render**, the drawing instructions of a diagram; **spatial**, a
