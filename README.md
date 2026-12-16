@@ -4,6 +4,11 @@ Biodivine is a family of libraries for systems biology, written in Rust and avai
 Each library is its own repository; this repository brings them together as git submodules, along
 with the documentation that covers all of them.
 
+> This repository is currently a work in progress, aiming to unify and improve our existing
+> codebase. A lot of the writing has been heavily assisted by LLMs, but all major features and
+> algorithms are designed and reviewed by human authors. If you find a discrepancy anywhere,
+> feel free to reach out to us.
+
 Read the [published Biodivine book](https://biodivine.fi.muni.cz/book/latest/) for tutorials and
 runnable Rust and Python examples.
 
@@ -24,9 +29,9 @@ package on top of it, with one submodule per library. The book's chapter
 [How the packages fit together](biodivine-book/src/packages.md) explains the layers in detail.
 
 Repositories normally depend on each other through versions or git revisions. When a change spans
-several of them, the dependencies can temporarily point at the submodules through `path`
+several repositories, the dependencies can temporarily point at the submodules through `path`
 dependencies. The book always uses the checked-out submodules, so it documents and tests exactly the
-code in this workspace.
+code in this workspace as committed.
 
 ## Getting started
 
