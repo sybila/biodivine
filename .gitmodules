@@ -7,3 +7,6 @@
 [submodule "biodivine-py"]
 	path = biodivine-py
 	url = git@github.com:sybila/biodivine-py.git
+[submodule "biodivine-sbml-workbench"]
+	path = biodivine-sbml-workbench
+	url = git@github.com:sybila/biodivine-sbml-workbench.git

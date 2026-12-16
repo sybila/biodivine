@@ -18,6 +18,7 @@ runnable Rust and Python examples.
 | [`biodivine-lib-sbml`](https://github.com/sybila/biodivine-lib-sbml) | an SBML library built on the XML DOM: the `biodivine-lib-sbml` crate, plus its thin PyO3 wrapper crate |
 | [`biodivine-py`](https://github.com/sybila/biodivine-py) | the Python bindings of every library: the `biodivine-sys` native extension and the `biodivine` package |
 | [`biodivine-book`](biodivine-book) | the Biodivine book: tutorials for every library, with runnable examples in Rust and Python |
+| [`biodivine-sbml-workbench`](https://github.com/sybila/biodivine-sbml-workbench) | the SBML Workbench: a web application that opens, validates and edits SBML models in the browser, on `biodivine-lib-sbml` compiled to WebAssembly |
 
 ## How the repositories fit together
 
@@ -27,6 +28,10 @@ of all libraries into one native Python extension (`biodivine-sys`), so that a R
 Python class no matter which library's bindings use it, and builds the documented `biodivine`
 package on top of it, with one submodule per library. The book's chapter
 [How the packages fit together](biodivine-book/src/packages.md) explains the layers in detail.
+
+The SBML Workbench is an application rather than a library: it takes `biodivine-lib-sbml` and its
+WebAssembly binding layer from a release tag, has no Python side, and is checked and deployed by
+its own workflows (its `README.md` describes them).
 
 Repositories normally depend on each other through versions or git revisions. When a change spans
 several repositories, the dependencies can temporarily point at the submodules through `path`
