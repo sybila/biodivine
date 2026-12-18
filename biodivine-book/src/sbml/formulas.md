@@ -85,9 +85,10 @@ built by accident.
 :::
 ::::
 
-In Rust, the [`math::infix` module](https://docs.rs/biodivine-lib-sbml/0.3.0/biodivine_lib_sbml/math/infix/)
-parses supported expressions such as `k * S` into MathML and prints MathML back to text. Check the
-printer's `is_losslessly_editable()` flag before using its output for round-trip editing.
+Infix text such as `k * S` can be parsed into MathML and printed back to text. In Rust, use
+[`math::infix::parse` and `print`](https://docs.rs/biodivine-lib-sbml/0.3.0/biodivine_lib_sbml/math/infix/).
+The Python bindings built from this workspace expose `sbml.parse_infix` and `sbml.print_infix`.
+Check the printer's `is_losslessly_editable` result before using its output for round-trip editing.
 
 ## Attaching it to the model
 

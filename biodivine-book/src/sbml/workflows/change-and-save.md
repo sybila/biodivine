@@ -35,10 +35,10 @@ Finding the parameter to change is the part of the example that is about the mod
 the library: the parameters are a list, and the one you want is the one whose identifier is the name
 the modeller gave it. The same holds for a species, a reaction or an object inside a package.
 
-If you are changing an identifier in Rust, the
+Use `rename_sid` or `rename_metaid` to update an identifier along with references that resolve to
+it. These functions are available in Rust's
 [`references` module](https://docs.rs/biodivine-lib-sbml/0.3.0/biodivine_lib_sbml/references/)
-provides scope-aware lookup and renaming. Use `rename_sid` or `rename_metaid` to update the
-identifier along with references that resolve to it.
+and under `biodivine.sbml` in the Python bindings built from this workspace.
 
 ## Save it
 

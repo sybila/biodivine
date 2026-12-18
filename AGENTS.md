@@ -26,6 +26,14 @@ Note that each project most likely contains its own `AGENTS.md` file. When you s
  - Avoid unchecked integer conversions where possible (prefer explicit check with a panic, where this is truly required). Prefer having this as an explicit clippy rule.
  - Prefer types that ensure deterministic iteration order, if iteration is part of the desired functionality. Prefer having this as an explicit clippy rule. If iterating over unstable types, you can suppress the clippy warning, but always explain why this is valid.
 
+## Python binding updates
+
+When updating a Rust library version or revision in `biodivine-py`, review the public API changes
+and deliver equivalent Python capabilities in the same integration. Check both the native wrapper
+in the library repository and the public Python package. Regenerate the binding inventory and
+verify the new behavior with Python tests and documentation examples. A matching version number or
+generated manifest alone does not establish feature parity.
+
 ## Other
 
  - Never work directly on main/master branch of the git repository. Prefer small, self-contained commits. Don't push anything; you should not have permissions to do that.

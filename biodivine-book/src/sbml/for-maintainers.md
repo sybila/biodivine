@@ -36,8 +36,8 @@ Two rules of the workspace shape everything else:
 
 Use the recursive clone command in the workspace README. An HTTPS rewrite lets Git fetch the
 submodules on machines without a GitHub SSH key. The workspace pins the release sources used by
-the examples. A standalone `biodivine-py` checkout resolves the two wrapper crates from their
-release tags and patches SBML's XML DOM dependency to the same tag as the XML DOM wrapper.
+the examples. A standalone `biodivine-py` checkout resolves the two wrapper crates from pinned
+release tags or revisions and patches SBML's XML DOM dependency to the same tag as the XML DOM wrapper.
 
 ## Setting up
 
@@ -115,7 +115,7 @@ gates are about the examples rather than about prose:
 
 The book's Rust examples depend on the checked-out crates. Its Cargo manifest patches
 SBML's registry XML DOM dependency to the XML DOM submodule. For Python, `make python-env`
-patches both wrapper tags and the registry XML DOM crate to those same checkouts. Cargo applies
+patches both wrapper crates and the registry XML DOM crate to those same checkouts. Cargo applies
 the registry patch in the consuming workspace. Both graphs use a single XML DOM library, so
 handles can pass directly between SBML and the XML DOM. The Python build restores the
 standalone lockfile when it exits.
