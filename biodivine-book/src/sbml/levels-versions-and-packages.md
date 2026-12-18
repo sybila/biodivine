@@ -182,7 +182,7 @@ reads a Level 2 model without a special case.
 
 The Level 2 examples also check for the informational `partially-checked-level` lint. Typed
 access is available for those models, and the validator checks the Level 2 rules listed in the
-[rule coverage reference](https://docs.rs/biodivine-lib-sbml/0.3.0/biodivine_lib_sbml/documentation/rule_coverage/index.html).
+[rule coverage reference](https://docs.rs/biodivine-lib-sbml/0.3.1/biodivine_lib_sbml/documentation/rule_coverage/index.html).
 
 The exact contract is:
 
@@ -247,22 +247,22 @@ are reached through accessors rather than through the raw XML:
 
 | package | what it adds to a model |
 | --- | --- |
-| [FBC](https://docs.rs/biodivine-lib-sbml/0.3.0/biodivine_lib_sbml/documentation/package_coverage/index.html#package-fbc) | flux bounds on reactions, objectives, and gene products with their associations |
-| [qual](https://docs.rs/biodivine-lib-sbml/0.3.0/biodivine_lib_sbml/documentation/package_coverage/index.html#package-qual) | qualitative models: qualitative species, transitions, and the logical formula of each |
-| [comp](https://docs.rs/biodivine-lib-sbml/0.3.0/biodivine_lib_sbml/documentation/package_coverage/index.html#package-comp) | hierarchical composition: submodels, model definitions, ports, replacements and deletions |
-| [multi](https://docs.rs/biodivine-lib-sbml/0.3.0/biodivine_lib_sbml/documentation/package_coverage/index.html#package-multi) | multi-state and multicompartment species: species types, features and bonds |
-| [layout](https://docs.rs/biodivine-lib-sbml/0.3.0/biodivine_lib_sbml/documentation/package_coverage/index.html#package-layout) | diagrams: layouts, glyphs, and the curves between them |
-| [groups](https://docs.rs/biodivine-lib-sbml/0.3.0/biodivine_lib_sbml/documentation/package_coverage/index.html#package-groups) | groups of components, with the members that belong to them |
-| [req](https://docs.rs/biodivine-lib-sbml/0.3.0/biodivine_lib_sbml/documentation/package_coverage/index.html#package-req) | declarations that another package changes the mathematics of an object, and whether the object is usable without it |
-| [distrib](https://docs.rs/biodivine-lib-sbml/0.3.0/biodivine_lib_sbml/documentation/package_coverage/index.html#package-distrib) | uncertainty on values, and the statistics that describe a distribution |
-| [arrays](https://docs.rs/biodivine-lib-sbml/0.3.0/biodivine_lib_sbml/documentation/package_coverage/index.html#package-arrays) | dimensions and index formulas, which make an object an array of values |
-| [dyn](https://docs.rs/biodivine-lib-sbml/0.3.0/biodivine_lib_sbml/documentation/package_coverage/index.html#package-dyn) | references that an event applies to, and the spatial components of a compartment |
+| [FBC](https://docs.rs/biodivine-lib-sbml/0.3.1/biodivine_lib_sbml/documentation/package_coverage/index.html#package-fbc) | flux bounds on reactions, objectives, and gene products with their associations |
+| [qual](https://docs.rs/biodivine-lib-sbml/0.3.1/biodivine_lib_sbml/documentation/package_coverage/index.html#package-qual) | qualitative models: qualitative species, transitions, and the logical formula of each |
+| [comp](https://docs.rs/biodivine-lib-sbml/0.3.1/biodivine_lib_sbml/documentation/package_coverage/index.html#package-comp) | hierarchical composition: submodels, model definitions, ports, replacements and deletions |
+| [multi](https://docs.rs/biodivine-lib-sbml/0.3.1/biodivine_lib_sbml/documentation/package_coverage/index.html#package-multi) | multi-state and multicompartment species: species types, features and bonds |
+| [layout](https://docs.rs/biodivine-lib-sbml/0.3.1/biodivine_lib_sbml/documentation/package_coverage/index.html#package-layout) | diagrams: layouts, glyphs, and the curves between them |
+| [groups](https://docs.rs/biodivine-lib-sbml/0.3.1/biodivine_lib_sbml/documentation/package_coverage/index.html#package-groups) | groups of components, with the members that belong to them |
+| [req](https://docs.rs/biodivine-lib-sbml/0.3.1/biodivine_lib_sbml/documentation/package_coverage/index.html#package-req) | declarations that another package changes the mathematics of an object, and whether the object is usable without it |
+| [distrib](https://docs.rs/biodivine-lib-sbml/0.3.1/biodivine_lib_sbml/documentation/package_coverage/index.html#package-distrib) | uncertainty on values, and the statistics that describe a distribution |
+| [arrays](https://docs.rs/biodivine-lib-sbml/0.3.1/biodivine_lib_sbml/documentation/package_coverage/index.html#package-arrays) | dimensions and index formulas, which make an object an array of values |
+| [dyn](https://docs.rs/biodivine-lib-sbml/0.3.1/biodivine_lib_sbml/documentation/package_coverage/index.html#package-dyn) | references that an event applies to, and the spatial components of a compartment |
 
 The authoritative statement of what is typed, how much of each package's conformance rules the
 library reports and why anything is missing is one page of the crate's documentation, *SBML package
 coverage*: it is `biodivine-lib-sbml/docs/design/package-coverage.md` in a checkout of the crate, and
 it is published with the crate's documentation at
-`https://docs.rs/biodivine-lib-sbml/0.3.0/biodivine_lib_sbml/documentation/package_coverage/index.html`.
+`https://docs.rs/biodivine-lib-sbml/0.3.1/biodivine_lib_sbml/documentation/package_coverage/index.html`.
 Each package has a section of its own there, which the names in the
 table above link to: the page names a section `#package-<name>` after the package. That page, not
 this chapter, is where the numbers live.

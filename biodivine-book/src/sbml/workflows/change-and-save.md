@@ -37,8 +37,8 @@ the modeller gave it. The same holds for a species, a reaction or an object insi
 
 Use `rename_sid` or `rename_metaid` to update an identifier along with references that resolve to
 it. These functions are available in Rust's
-[`references` module](https://docs.rs/biodivine-lib-sbml/0.3.0/biodivine_lib_sbml/references/)
-and under `biodivine.sbml` in the Python bindings built from this workspace.
+[`references` module](https://docs.rs/biodivine-lib-sbml/0.3.1/biodivine_lib_sbml/references/)
+and in Python under `biodivine.sbml`.
 
 ## Save it
 

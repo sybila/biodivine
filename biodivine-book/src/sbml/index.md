@@ -5,10 +5,10 @@ know what is inside it, change something in it, or check that it is correct. Thi
 teaches you the format and the library that reads it at the same time, so that the file stops being
 a wall of tags and the library stops being a list of functions.
 
-Add the Rust crate with `cargo add biodivine-lib-sbml@0.3.0`. The library's Python API is
-`biodivine.sbml`. See [Installation](../installation.md) for the library versions used by the
-published package and the workspace. See the [SBML API reference](https://docs.rs/biodivine-lib-sbml/0.3.0/biodivine_lib_sbml/)
-for the Rust modules and validation coverage.
+Add the Rust crate with `cargo add biodivine-lib-sbml@0.3.1`, or use `biodivine.sbml` from
+`biodivine` 0.3.0 in Python. [Installation](../installation.md) covers both setups.
+The [Rust API reference](https://docs.rs/biodivine-lib-sbml/0.3.1/biodivine_lib_sbml/) covers the
+modules and validation rules.
 
 The [SBML Workbench](https://biodivine.fi.muni.cz/workbench/latest/) uses the same Rust library
 to open, inspect, edit, and validate models in a browser. Try a bundled example to explore the

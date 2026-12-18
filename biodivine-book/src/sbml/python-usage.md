@@ -10,7 +10,7 @@ does not repeat the API: it is about the things that are only true of the Python
 ## Install
 
 ```sh
-pip install 'biodivine>=0.2.0'
+pip install 'biodivine>=0.3.0'
 ```
 
 The package installs the compiled extension as an exact-version dependency. For a source build, see
@@ -49,17 +49,15 @@ because error messages and stack traces cross it:
 
 ```text
 biodivine-lib-sbml          the Rust library: the object model, validation, MathML
-biodivine-lib-sbml-py-sys   a mirror of the Rust API, one Python class per type
+biodivine-lib-sbml-py-sys   thin PyO3 wrappers around the Rust API
 biodivine-sys               the native extension that links the mirrors together
 biodivine.sbml              the Pythonic layer: properties, sequences, exceptions
 ```
 
-The middle layer is generated from the Rust library and mirrors it exactly: `Species.id` is a
-property in Python, and it is the same accessor as `Species::id()` in Rust. The outer layer adds what
-Python expects: a list is a sequence, a failure is an exception, a name is spelled the way Python
-spells it. You never see the middle layer from the outside: every value the package hands you is a
-class of `biodivine`. [How the packages fit together](../packages.md) is the book-level chapter about
-why the native layer of every Biodivine library is one shared extension.
+The native wrappers delegate to Rust. The public Python layer presents `Species::id()` as the
+`Species.id` property, wraps lists as sequences, and gives formula diagnostics and reference
+sites their own Python classes. [How the packages fit together](../packages.md) explains why all
+Biodivine libraries share one native extension.
 
 ## What is Pythonic on purpose
 
@@ -96,7 +94,7 @@ To locate a validation finding, read `issue.location` or print the issue. For pa
 
 ## Errors
 
-Every failure is an exception that derives from `SbmlError`: `SbmlXmlError` (not well-formed XML,
+SBML-specific exceptions derive from `SbmlError`. These include `SbmlXmlError` (not well-formed XML,
 which includes a document with no root element), `SbmlIoError` (the file could not be read or
 written), `SbmlCancelledError` (the operation was interrupted) and `SbmlValidationError` (a strict
 validation that found an error, carrying the `issues`). A document that exceeds
@@ -106,6 +104,10 @@ model reads, and the `unmodelled-level` lint is what tells you about it (see [Le
 packages](levels-versions-and-packages.md)). `SbmlDocumentError` is declared for the same reason and
 is reported as an XML error in practice: the parser already rejects a document without a root
 element.
+
+`InfixError` reports invalid [infix formulas](formulas.md) with diagnostic messages and UTF-8 byte
+ranges. It can also be caught as a `ValueError`. `RenameError` explains why a
+[reference-aware rename](workflows/change-and-save.md) was refused.
 
 ## Interruption and threads
 
