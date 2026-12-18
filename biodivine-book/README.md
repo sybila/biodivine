@@ -56,9 +56,9 @@ editing `biodivine-py`:
 
 ## Publishing the book
 
-Pin the three submodules to their release commits and verify the workspace on GitHub Actions.
-Check that the Rust crates and both Python distributions referenced by the installation chapter
-are available. A date tag in `YYYY-MM-DD` format on the verified workspace commit triggers the
+Verify the pinned workspace on GitHub Actions. Check that the Rust crates and both Python
+distributions referenced by the installation chapter are available. A date tag in `YYYY-MM-DD`
+format on the verified workspace commit triggers the
 [release workflow](../.github/workflows/release.yml). It builds the book, deploys it to the
 date-specific URL, and updates [the latest book](https://biodivine.fi.muni.cz/book/latest/) to
 the newest snapshot.

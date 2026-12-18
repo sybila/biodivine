@@ -57,7 +57,7 @@ formula:
 ## Validation coverage
 
 The validator checks the specification rules listed in the
-[rule coverage reference](https://docs.rs/biodivine-lib-sbml/0.2.1/biodivine_lib_sbml/documentation/rule_coverage/index.html).
+[rule coverage reference](https://docs.rs/biodivine-lib-sbml/0.3.1/biodivine_lib_sbml/documentation/rule_coverage/index.html).
 For example, the report does not determine whether the system of rules and equations in a model
 is overdetermined. Level 2 reports include `partially-checked-level` to flag their narrower rule
 coverage. Documents deeper than `MAX_DOCUMENT_DEPTH` are rejected at validation time.

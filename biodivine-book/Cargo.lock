@@ -27,7 +27,7 @@ dependencies = [
 
 [[package]]
 name = "biodivine-lib-sbml"
-version = "0.2.1"
+version = "0.3.1"
 dependencies = [
  "biodivine-lib-sbml-macros",
  "biodivine-lib-xml-dom",

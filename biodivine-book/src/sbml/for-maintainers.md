@@ -1,25 +1,22 @@
 # For maintainers
 
-You are about to change one of the four repositories this book documents, or you have inherited them
-and need to know how they fit together. This chapter is the maintainer's half of the part: the layout
-of the workspace, what a fresh clone sees today, how to set the environment up, which gate defends
-what, where every number in the documentation comes from, what a new package costs, and why the
-library is shaped the way it is.
+This chapter covers the workspace layout, development setup, checks, and the sources behind the
+library coverage documented in the book. It also explains how to add support for an SBML package.
 
 Everything the other chapters teach is about *using* the library. This one assumes you can read the
 code, and it does not repeat the API.
 
-## The four repositories
+## The workspace layout
 
-The workspace is one git repository with three submodules and one plain directory. Each repository is
-also usable on its own, and they depend on each other through versions or revisions rather than
-through paths:
+The workspace repository pins four submodules and contains the book directly. Each submodule can
+also be used on its own with dependencies selected by release version or Git revision.
 
 | path | what it is | entry point of its gates |
 | --- | --- | --- |
 | `biodivine-lib-xml-dom` | the XML DOM library and its PyO3 wrapper crate | `make verify` (runs `scripts/verify.sh`) |
 | `biodivine-lib-sbml` | this library and its PyO3 wrapper crate | `make verify` (runs `scripts/verify.sh`) |
 | `biodivine-py` | the `biodivine-sys` native extension and the `biodivine` package | `make verify` (lint, develop, test, docs, MSRV) |
+| `biodivine-sbml-workbench` | the browser application, built with the SBML WebAssembly bindings | `scripts/verify.sh` |
 | `biodivine-book` | this book: no Rust of its own beyond the examples | `make verify` (check, test, book) |
 
 Two rules of the workspace shape everything else:
@@ -32,16 +29,15 @@ Two rules of the workspace shape everything else:
   by version or by git revision. The book is the one consumer that always uses the checked-out
   submodules, and it does that without editing any of them (see "How the book is checked" below).
 
-The layer table in [Using the Python package](python-usage.md) is the same four repositories seen from
-the Python side, and [How the packages fit together](../packages.md) is the book-level chapter about
-the crates and packages they publish.
+[Using the Python package](python-usage.md) describes the binding layers, and
+[How the packages fit together](../packages.md) covers the published crates and Python packages.
 
 ## Checking out the workspace
 
 Use the recursive clone command in the workspace README. An HTTPS rewrite lets Git fetch the
 submodules on machines without a GitHub SSH key. The workspace pins the release sources used by
-the examples. A standalone `biodivine-py` checkout resolves the two wrapper crates from their
-release tags and patches SBML's XML DOM dependency to the same tag as the XML DOM wrapper.
+the examples. A standalone `biodivine-py` checkout resolves the two wrapper crates from pinned
+release tags or revisions and patches SBML's XML DOM dependency to the same tag as the XML DOM wrapper.
 
 ## Setting up
 
@@ -65,6 +61,10 @@ For the book, the environment is one more step: `make python-env` builds a virtu
 use. It is also the step to re-run after changing a library or its bindings, because the extension it
 builds is a compiled artifact: a stale one silently tests the library as it was.
 
+For Workbench, install Node.js 24, `wasm-pack`, and the Rust target `wasm32-unknown-unknown`.
+The [Workbench development instructions](https://github.com/sybila/biodivine-sbml-workbench/tree/v0.1.0#building-and-running)
+cover building and running the application locally.
+
 ## The gates, and what each defends
 
 `biodivine-lib-sbml`'s `scripts/verify.sh` is the repository's one entry point. It prints each gate with its exit code, and reports a gate it cannot run as *skipped* rather than
@@ -80,10 +80,14 @@ failed, so read the summary line and not only the exit code. The gates, grouped 
 | coverage | `gen_rule_coverage_doc.py --check`, `spec_coverage.py --check`, `spec_ids_audit.py --check` | the specification checkout, passed as `SPEC=...` |
 | the corpus | the syntactic test-suite harness, `scripts/corpus.py check` against the recorded baseline | the unpacked corpus |
 
-The other three repositories have the same shape with fewer gates. `biodivine-lib-xml-dom` adds the
-Miri runs, which are the one gate that fails without a nightly toolchain. `biodivine-py` adds ruff,
-the Python test suite, the Sphinx build of its API reference and the MSRV test run. The book's gates
-are the subject of the next section.
+`biodivine-lib-xml-dom` uses nightly Rust for its Miri runs. `biodivine-py` also runs Ruff, the
+Python tests, the Sphinx API reference build, and the minimum Rust version check.
+
+Workspace CI runs Rust formatting, Clippy, and tests for the pinned XML DOM, SBML, and Python
+repositories. Its Workbench job checks the Wasm crate, builds the browser module, runs the
+application's unit tests, and checks the production bundle's size. Workbench's own CI also runs
+browser and accessibility tests and builds its release site. The workspace book job runs the
+examples and tests the Python bindings against the checked-out libraries.
 
 Two properties of these gates are worth internalising, because they explain most of the maintainer
 work: **a generated artifact has a generator and a `--check` mode, and nothing regenerates itself**;
@@ -111,7 +115,7 @@ gates are about the examples rather than about prose:
 
 The book's Rust examples depend on the checked-out crates. Its Cargo manifest patches
 SBML's registry XML DOM dependency to the XML DOM submodule. For Python, `make python-env`
-patches both wrapper tags and the registry XML DOM crate to those same checkouts. Cargo applies
+patches both wrapper crates and the registry XML DOM crate to those same checkouts. Cargo applies
 the registry patch in the consuming workspace. Both graphs use a single XML DOM library, so
 handles can pass directly between SBML and the XML DOM. The Python build restores the
 standalone lockfile when it exits.

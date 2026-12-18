@@ -290,10 +290,7 @@ fn main() {
     // the definition by its identifier, which is what `k1` does above.
     let definitions = model.unit_definitions().get_or_create();
     let per_second: UnitDefinition = definitions.get(0);
-    assert_eq!(
-        per_second.id().get(),
-        Some(SId::try_from("per_second").unwrap())
-    );
+    assert_eq!(per_second.id().get(), SId::try_from("per_second").unwrap());
     let units = per_second.units().get_or_create();
     let second = units.get(0);
     assert_eq!(second.kind().get(), BaseUnit::Second);

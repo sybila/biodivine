@@ -5,15 +5,16 @@ know what is inside it, change something in it, or check that it is correct. Thi
 teaches you the format and the library that reads it at the same time, so that the file stops being
 a wall of tags and the library stops being a list of functions.
 
-Add the Rust crate with `cargo add biodivine-lib-sbml@0.2.1`. The library's Python API is
-`biodivine.sbml`. The standalone Python checkout pins the Rust wrapper tags used in this
-book. See the [SBML API reference](https://docs.rs/biodivine-lib-sbml/0.2.1/biodivine_lib_sbml/)
-for the Rust modules and validation coverage.
+Add the Rust crate with `cargo add biodivine-lib-sbml@0.3.1`, or use `biodivine.sbml` from
+`biodivine` 0.3.0 in Python. [Installation](../installation.md) covers both setups.
+The [Rust API reference](https://docs.rs/biodivine-lib-sbml/0.3.1/biodivine_lib_sbml/) covers the
+modules and validation rules.
 
-[Installation](../installation.md) is the book-level page for both, including how to build the Python
-package from source. Every example in this part is shown twice, in Rust and in Python, with a switch
-between the two: read the one you use, and glance at the other to see what it is called there. Every
-example is also a program that runs, so nothing here is pseudo-code.
+The [SBML Workbench](https://biodivine.fi.muni.cz/workbench/latest/) uses the same Rust library
+to open, inspect, edit, and validate models in a browser. Try a bundled example to explore the
+object model and jump from a validation finding to the affected element.
+
+Every example in this part has a Rust tab and a Python tab. Both show a program you can run.
 
 ## What SBML is
 
@@ -81,7 +82,7 @@ know, and links back into chapters 2 to 7 for the rest.
 | 8 | [The workflows](workflows/index.md) | inspecting a model, changing and saving a value, checking and repairing, qualitative and constraint-based models |
 | 9 | [Using the Python package](python-usage.md) | what is Pythonic on purpose, the exceptions, and interruption |
 | 10 | [Known limitations](limitations.md) | what the library does not do, stated plainly |
-| 11 | [For maintainers](for-maintainers.md) | the four repositories, the gates, the setup, and how to add a package |
+| 11 | [For maintainers](for-maintainers.md) | the workspace layout, checks, setup, and how to add a package |
 
 ## Where this text comes from
 

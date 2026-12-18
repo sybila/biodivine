@@ -85,6 +85,11 @@ built by accident.
 :::
 ::::
 
+Infix text such as `k * S` can be parsed into MathML and printed back to text. In Rust, use
+[`math::infix::parse` and `print`](https://docs.rs/biodivine-lib-sbml/0.3.1/biodivine_lib_sbml/math/infix/).
+In Python, use `sbml.parse_infix` and `sbml.print_infix`.
+Check the printer's `is_losslessly_editable` result before using its output for round-trip editing.
+
 ## Attaching it to the model
 
 A formula hangs on a `<math>` child of a kinetic law, a rule, a constraint, an event assignment, a
