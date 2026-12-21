@@ -7,3 +7,9 @@
 [submodule "biodivine-py"]
 	path = biodivine-py
 	url = git@github.com:sybila/biodivine-py.git
+[submodule "biodivine-lib-io-logical"]
+	path = biodivine-lib-io-logical
+	url = git@github.com:sybila/biodivine-lib-io-logical.git
+[submodule "biodivine-lib-io-bma"]
+	path = biodivine-lib-io-bma
+	url = https://github.com/sybila/biodivine-lib-io-bma.git
