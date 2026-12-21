@@ -35,4 +35,12 @@ to the book. The Python API is `biodivine.io_logical`, with one submodule per fo
 
 Each chapter of this part introduces one format — what it is for, its syntax by example, reading,
 editing and writing it, and the traps where two formats read the same syntax differently — and then
-the conversions between the formats.
+the conversions between the formats. The [Introduction](introduction.md) comes first: it explains
+how to choose a format, what a conversion and its report look like, how a failed read reports every
+problem with its position, how a multi-valued model becomes a Boolean one, and where the library
+stops.
+
+```{toctree}
+:maxdepth: 1
+introduction
+```

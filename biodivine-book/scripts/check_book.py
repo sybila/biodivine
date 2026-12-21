@@ -82,6 +82,7 @@ CHAPTERS = {
     "sbml/limitations.md": "Known limitations",
     "sbml/for-maintainers.md": "For maintainers",
     "io-logical/index.md": "Reading and writing logical models",
+    "io-logical/introduction.md": "Introduction",
     "io-bma/index.md": "The BMA model format",
 }
 

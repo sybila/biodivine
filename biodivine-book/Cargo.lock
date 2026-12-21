@@ -76,7 +76,10 @@ checksum = "ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5"
 name = "biodivine-book"
 version = "0.0.0"
 dependencies = [
+ "biodivine-lib-io-aeon",
  "biodivine-lib-io-bma",
+ "biodivine-lib-io-bnet",
+ "biodivine-lib-io-booleannet",
  "biodivine-lib-io-logical",
  "biodivine-lib-sbml",
  "biodivine-lib-xml-dom",
