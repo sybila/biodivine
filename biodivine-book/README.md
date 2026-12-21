@@ -16,6 +16,8 @@ the Python examples run against the `biodivine` package built from the `biodivin
 | [`src/installation.md`](src/installation.md), [`src/packages.md`](src/packages.md) | installing the libraries, and how the crates and Python packages fit together |
 | [`src/sbml/`](src/sbml) | the SBML part, from object model and validation to package workflows |
 | [`src/xml-dom/`](src/xml-dom) | the XML DOM part (`biodivine-lib-xml-dom`, `biodivine.xml_dom`): a getting-started tour, one chapter per topic, the known limitations and the design notes |
+| [`src/io-logical/`](src/io-logical) | the model input/output part (`biodivine-lib-io-logical`, `biodivine.io_logical`): one chapter per model format, and the conversions between the formats |
+| [`src/io-bma/`](src/io-bma) | the BMA part (`biodivine-lib-io-bma`, `biodivine.io_bma`): the format, reading and checking a model, evaluation, conversion and limitations |
 | [`examples/<library>/`](examples) | the examples the chapters include: `<name>.rs` (the Cargo example `<library>_<name>`) and its Python twin `<name>.py` |
 | [`tests/test_examples.py`](tests/test_examples.py) | runs every Python example, and the Python code blocks of the book-level pages and the library READMEs |
 | [`scripts/check_book.py`](scripts/check_book.py) | checks the structure: chapters, Rust/Python tab pairs, anchored includes, the code-width budget, the example registry in `Cargo.toml`, and (with `--built`) the generated HTML |

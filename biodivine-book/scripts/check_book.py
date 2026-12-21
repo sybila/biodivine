@@ -81,6 +81,8 @@ CHAPTERS = {
     "sbml/python-usage.md": "Using the Python package",
     "sbml/limitations.md": "Known limitations",
     "sbml/for-maintainers.md": "For maintainers",
+    "io-logical/index.md": "Reading and writing logical models",
+    "io-bma/index.md": "The BMA model format",
 }
 
 #: Maximum number of characters on a line of an included example, and of a rendered code line.

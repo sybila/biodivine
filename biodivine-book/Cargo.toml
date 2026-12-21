@@ -14,8 +14,28 @@ publish = false
 [dependencies]
 biodivine-lib-xml-dom = { path = "../biodivine-lib-xml-dom" }
 biodivine-lib-sbml = { path = "../biodivine-lib-sbml" }
+# The model I/O libraries are `path` dependencies on the submodules next to the book, like the two
+# above, and they are not published on crates.io yet. The `biodivine-lib-io-logical` repository is
+# a Cargo workspace, so its package lives in `crates/io-logical`. Every feature is on, because the
+# book documents every format the library converts. The BMA library joins with its default features
+# off: its `param-bn` feature is a conversion the book does not demonstrate.
+# release: switch to a version
+biodivine-lib-io-logical = { path = "../biodivine-lib-io-logical/crates/io-logical", features = [
+    "aeon",
+    "bnet",
+    "booleannet",
+    "tabular-qual",
+    "xlsx",
+    "ginsim",
+    "maboss",
+    "sbml",
+    "bma",
+] }
+# release: switch to a version
+biodivine-lib-io-bma = { path = "../biodivine-lib-io-bma", default-features = false }
 
-# SBML's crates.io dependency must resolve to the XML DOM checkout used by the examples.
+# SBML's crates.io dependency must resolve to the XML DOM checkout used by the examples, and so
+# must the XML DOM dependency of the model I/O libraries' `sbml` and `ginsim` features.
 [patch.crates-io]
 biodivine-lib-xml-dom = { path = "../biodivine-lib-xml-dom" }
 

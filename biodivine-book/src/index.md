@@ -38,6 +38,8 @@ example in the book between Rust and Python:
 | --- | --- | --- | --- |
 | [XML DOM](xml-dom/index.md) | `biodivine-lib-xml-dom` | `biodivine.xml_dom` | build, parse, edit, validate and serialize XML documents, with full namespace support and thread-safe documents |
 | [SBML](sbml/index.md) | `biodivine-lib-sbml` | `biodivine.sbml` | read, edit and validate SBML models, including their MathML formulas and the SBML packages |
+| [Logical models](io-logical/index.md) | `biodivine-lib-io-logical` | `biodivine.io_logical` | read, edit, write and convert Boolean and multi-valued models: `.aeon`, `.bnet`, BooleanNet, TabularQual, GINsim, MaBoSS and SBML-qual, through a common intermediate model |
+| [BMA](io-bma/index.md) | `biodivine-lib-io-bma` | `biodivine.io_bma` | read, write, evaluate and check models in the BMA format, in its JSON and XML forms |
 
 ## How to read this book
 
@@ -69,4 +71,16 @@ xml-dom/index
 :maxdepth: 2
 :caption: SBML
 sbml/index
+```
+
+```{toctree}
+:maxdepth: 2
+:caption: Logical models
+io-logical/index
+```
+
+```{toctree}
+:maxdepth: 2
+:caption: BMA
+io-bma/index
 ```

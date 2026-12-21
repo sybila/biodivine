@@ -38,6 +38,8 @@ html_theme_options = {
     "nav_links": [
         {"title": "XML DOM", "url": "xml-dom/index.html"},
         {"title": "SBML", "url": "sbml/index.html"},
+        {"title": "Logical models", "url": "io-logical/index.html"},
+        {"title": "BMA", "url": "io-bma/index.html"},
     ],
 }
 exclude_patterns = ["_build"]
