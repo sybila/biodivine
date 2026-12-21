@@ -1,0 +1,5 @@
+Transitions_ID,Target,Level,Rule
+tr_Cro_3,Cro,3,!CI
+tr_Cro_2,Cro,2,!CI:2
+tr_Cro_1,Cro,1,!CI:3
+tr_CI,CI,1,Cro < 1

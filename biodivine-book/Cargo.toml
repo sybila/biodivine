@@ -42,6 +42,10 @@ biodivine-lib-io-aeon = { path = "../biodivine-lib-io-logical/crates/io-aeon" }
 biodivine-lib-io-bnet = { path = "../biodivine-lib-io-logical/crates/io-bnet" }
 # release: switch to a version
 biodivine-lib-io-booleannet = { path = "../biodivine-lib-io-logical/crates/io-booleannet" }
+# release: switch to a version
+biodivine-lib-io-tabular-qual = { path = "../biodivine-lib-io-logical/crates/io-tabular-qual" }
+# release: switch to a version
+biodivine-lib-io-ginsim = { path = "../biodivine-lib-io-logical/crates/io-ginsim" }
 
 # SBML's crates.io dependency must resolve to the XML DOM checkout used by the examples, and so
 # must the XML DOM dependency of the model I/O libraries' `sbml` and `ginsim` features.
@@ -206,5 +210,29 @@ harness = false
 [[example]]
 name = "io_logical_booleannet_inputs"
 path = "examples/io_logical/booleannet_inputs.rs"
+test = true
+harness = false
+
+[[example]]
+name = "io_logical_tabular_qual_cro"
+path = "examples/io_logical/tabular_qual_cro.rs"
+test = true
+harness = false
+
+[[example]]
+name = "io_logical_tabular_qual_rules"
+path = "examples/io_logical/tabular_qual_rules.rs"
+test = true
+harness = false
+
+[[example]]
+name = "io_logical_ginsim_round_trip"
+path = "examples/io_logical/ginsim_round_trip.rs"
+test = true
+harness = false
+
+[[example]]
+name = "io_logical_ginsim_two_edges"
+path = "examples/io_logical/ginsim_two_edges.rs"
 test = true
 harness = false

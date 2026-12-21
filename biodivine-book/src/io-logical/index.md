@@ -46,4 +46,6 @@ introduction
 aeon
 bnet
 booleannet
+tabular-qual
+ginsim
 ```

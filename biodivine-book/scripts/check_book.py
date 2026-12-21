@@ -86,6 +86,8 @@ CHAPTERS = {
     "io-logical/aeon.md": "The .aeon format",
     "io-logical/bnet.md": "The .bnet format",
     "io-logical/booleannet.md": "The BooleanNet format",
+    "io-logical/tabular-qual.md": "The TabularQual format",
+    "io-logical/ginsim.md": "The GINsim format",
     "io-bma/index.md": "The BMA model format",
 }
 
