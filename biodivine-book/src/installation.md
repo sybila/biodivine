@@ -67,10 +67,18 @@ builds exactly this workspace — and the same `.venv` provides the format
 submodules and the conversion entry point:
 
 ```python
+import tempfile
+from pathlib import Path
+
 from biodivine import convert
 
-result = convert("model.aeon", "model.bnet")
-print(result.report)   # what the conversion dropped or rewrote
+with tempfile.TemporaryDirectory() as directory:
+    source = Path(directory) / "model.aeon"
+    target = Path(directory) / "model.bnet"
+    model = "# a chain\na -> b\nb -> c\n$b: a\n$c: !b\n"
+    source.write_text(model, encoding="utf-8")
+    result = convert(source, target)
+    print(result.report)   # what the conversion dropped or rewrote
 ```
 
 The [Logical models](io-logical/index.md) and [BMA](io-bma/index.md) parts
