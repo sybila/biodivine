@@ -171,7 +171,9 @@ Every binary operator of the format groups to the **right**: `a & b & c` is the 
 `a & (b & c)`, exactly as the reference implementation builds it. The precedence, from loosest
 to tightest, is `<=>`, `=>`, `|`, `&`, `^`, and `!` binds tightest of all — so `a & b ^ c` is
 `a & (b ^ c)`. Operator data is not universal across the formats: every format defines its own
-dialect, and a chain that reads one way in one file can group the other way in another.
+dialect, and a chain that reads one way in one file can group the other way in another —
+[TabularQual](tabular-qual.md) puts `&` tighter than `^`, the **opposite** of here, so the same
+text `a & b ^ c` is `(a & b) ^ c` there.
 
 ::::{tab-set}
 :::{tab-item} Rust

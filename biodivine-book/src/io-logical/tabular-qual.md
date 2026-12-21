@@ -279,8 +279,8 @@ The format's own documentation defines `Cro` by the three rules `!CI`, `!CI:2` a
 `!CI:3`, which read `CI < 1`, `CI < 2` and `CI < 3`: at `CI = 0` all three hold at once,
 and the level the model selects depends on which rule is read first. Reading keeps the
 rows as written — the spreadsheet stores what the file says — but an export makes the
-terms disjoint, because a TabularQual model becomes an SBML-qual document on the way
-out, and there the specification requires that whenever several terms hold, they select
+terms disjoint, because a TabularQual model becomes an [SBML-qual](sbml-qual.md) document
+on the way out, and there the specification requires that whenever several terms hold, they select
 the same level. Each condition is conjoined with the negation of the earlier ones it can
 hold with; the level every state selects is unchanged, so at `CI = 0` the disjoint
 export still selects 3. The reference tool, by contrast, writes overlapping rules
