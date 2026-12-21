@@ -2104,6 +2104,8 @@ The attributes and children the tour does not use, one line each:
   and **`extentUnits`** on the model name the defaults.
 * **`notes` and `annotation`** are the two children every object may carry. They are kept as XML
   ([What SBML is](what-is-sbml.md) introduces them), and the library does not interpret them.
+  For a qualitative model, the [SBML-qual chapter](../io-logical/sbml-qual.md) of the Logical
+  models part reads the BioModels qualifiers and the notes into a structured form.
 
 Everything else in a real document belongs to a package: a `comp:submodel`, an `fbc:objective` or a
 `qual:transition` is not part of the core language. The next chapters are about those:

@@ -62,7 +62,8 @@ and `not` — read the same way a kinetic law is.
 
 ## Reading
 
-An SBML-qual document is an SBML document: read it with the SBML library, as any
+An SBML-qual document is an SBML document: read it with the SBML library —
+the [SBML part](../sbml/index.md) of this book introduces it — as any
 other document, and the conversion takes the document object itself. A conversion
 that fails raises a `ConversionError` carrying every entry that made it fail, each
 with a stable kebab-case code.
@@ -178,6 +179,9 @@ Four things are specific to the format:
   `bqmodel` namespace becomes a qualifier–resource pair of the annotations, a
   compact identifier on one side an `identifiers.org` URL on the other, and the
   annotations of the model as a whole carry the creators, contributors and dates.
+  The SBML library keeps `notes` and `annotation` as raw XML
+  ([the object model](../sbml/the-object-model.md)); this is where they become
+  structured data.
   An annotation that holds neither RDF nor nothing is reported
   (`annotation-ignored`) and left alone.
 * **The content the common model has no place for is reported**, never silently

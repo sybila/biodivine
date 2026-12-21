@@ -85,4 +85,6 @@ rest of them.
 
 Where to go next: [Reading a constraint-based model](constraint-based-model.md) is the other
 non-kinetic workflow, and [the packages in practice](../packages-in-practice.md) is the chapter about
-the packages as a whole.
+the packages as a whole. To turn a qualitative model into another format — or to read one that
+another tool wrote — [the SBML-qual chapter](../../io-logical/sbml-qual.md) of the Logical models
+part converts between them through the common model.

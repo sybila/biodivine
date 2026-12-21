@@ -30,7 +30,8 @@ hold what your model needs. Here is the map, in one line per format:
 * **MaBoSS** — a `.bnd` network whose *rates* define the dynamics, together with its `.cfg` run
   configuration files; the exchange format of the MaBoSS tool.
 * **SBML-qual** — SBML documents that describe qualitative, multi-valued models; the standard
-  exchange format, readable by most tools that accept SBML.
+  exchange format, readable by most tools that accept SBML. The [SBML part](../sbml/index.md) of
+  this book introduces SBML and the library that reads it.
 * **BMA** — the JSON and XML formats of the BMA tool, which describe the dynamics as *function
   tables*: for every variable, a list of input patterns with the levels they select.
 

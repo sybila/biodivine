@@ -106,7 +106,9 @@ arrows.
 
 A qualitative species is placed in a compartment like any other species, which is what lets a model
 mix the two kinds. [The workflow on qualitative models](workflows/qualitative-model.md) is where the
-transitions and their formulas are read.
+transitions and their formulas are read. If you want to read a qualitative model as a network, or
+convert it to or from the other logical formats, the [Logical models](../io-logical/index.md) part
+has a chapter on [SBML-qual](../io-logical/sbml-qual.md) that does both.
 
 The qual accessors `qual_id` and `qual_name` read the package identity. The inherited `id`
 and `name` see the same attributes on classes that declare them. Version 1 uses the package

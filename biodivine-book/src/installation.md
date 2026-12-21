@@ -43,6 +43,39 @@ make venv       # .venv with maturin, pytest and the documentation tools
 make develop    # build biodivine-sys, install biodivine (editable)
 ```
 
+## The logical model formats
+
+The two libraries for logical models — `biodivine-lib-io-logical` and
+`biodivine-lib-io-bma` — are newer than the `0.2.0` release, and are not on
+crates.io or PyPI yet. Until they are, build them from the workspace that holds
+`biodivine-py` next to `biodivine-lib-io-logical` and `biodivine-lib-io-bma`.
+
+In Rust, add a path dependency on the crate. The formats a program converts are
+Cargo features of `biodivine-lib-io-logical`, all off by default except `.aeon`,
+`.bnet` and BooleanNet; a program that reads a single format can depend on that
+format's own crate (`biodivine-lib-io-aeon` and so on) instead:
+
+```toml
+[dependencies]
+biodivine-lib-io-logical = { path = "../biodivine-lib-io-logical/crates/io-logical",
+    features = ["sbml", "maboss"] }
+```
+
+In Python, the workspace's `biodivine-py` already binds both libraries. Build it
+from source as above — or run `make python-env` in `biodivine-book`, which
+builds exactly this workspace — and the same `.venv` provides the format
+submodules and the conversion entry point:
+
+```python
+from biodivine import convert
+
+result = convert("model.aeon", "model.bnet")
+print(result.report)   # what the conversion dropped or rewrote
+```
+
+The [Logical models](io-logical/index.md) and [BMA](io-bma/index.md) parts
+introduce the two libraries.
+
 ## Running the examples of this book
 
 The workspace contains a Rust program and a Python script of the same name for each example
