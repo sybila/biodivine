@@ -83,6 +83,9 @@ CHAPTERS = {
     "sbml/for-maintainers.md": "For maintainers",
     "io-logical/index.md": "Reading and writing logical models",
     "io-logical/introduction.md": "Introduction",
+    "io-logical/aeon.md": "The .aeon format",
+    "io-logical/bnet.md": "The .bnet format",
+    "io-logical/booleannet.md": "The BooleanNet format",
     "io-bma/index.md": "The BMA model format",
 }
 

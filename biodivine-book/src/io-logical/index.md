@@ -43,4 +43,7 @@ stops.
 ```{toctree}
 :maxdepth: 1
 introduction
+aeon
+bnet
+booleannet
 ```

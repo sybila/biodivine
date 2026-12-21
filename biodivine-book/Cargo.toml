@@ -167,3 +167,44 @@ name = "io_logical_boolean_encoding"
 path = "examples/io_logical/boolean_encoding.rs"
 test = true
 harness = false
+[[example]]
+name = "io_logical_aeon_round_trip"
+path = "examples/io_logical/aeon_round_trip.rs"
+test = true
+harness = false
+
+[[example]]
+name = "io_logical_aeon_expressions"
+path = "examples/io_logical/aeon_expressions.rs"
+test = true
+harness = false
+
+[[example]]
+name = "io_logical_bnet_round_trip"
+path = "examples/io_logical/bnet_round_trip.rs"
+test = true
+harness = false
+
+[[example]]
+name = "io_logical_bnet_probabilistic"
+path = "examples/io_logical/bnet_probabilistic.rs"
+test = true
+harness = false
+
+[[example]]
+name = "io_logical_bnet_renaming"
+path = "examples/io_logical/bnet_renaming.rs"
+test = true
+harness = false
+
+[[example]]
+name = "io_logical_booleannet_round_trip"
+path = "examples/io_logical/booleannet_round_trip.rs"
+test = true
+harness = false
+
+[[example]]
+name = "io_logical_booleannet_inputs"
+path = "examples/io_logical/booleannet_inputs.rs"
+test = true
+harness = false
