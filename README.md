@@ -16,6 +16,8 @@ runnable Rust and Python examples.
 | --- | --- |
 | [`biodivine-lib-xml-dom`](https://github.com/sybila/biodivine-lib-xml-dom) | an XML DOM library: the `biodivine-lib-xml-dom` crate, plus its thin PyO3 wrapper crate |
 | [`biodivine-lib-sbml`](https://github.com/sybila/biodivine-lib-sbml) | an SBML library built on the XML DOM: the `biodivine-lib-sbml` crate, plus its thin PyO3 wrapper crate |
+| [`biodivine-lib-io-logical`](https://github.com/sybila/biodivine-lib-io-logical) | reading, writing and conversion between Boolean and multi-valued model formats (`.aeon`, `.bnet`, BooleanNet, TabularQual, GINsim, MaBoSS, SBML-qual), through a common intermediate model: a Cargo workspace of one crate per format, plus its PyO3 wrapper crate |
+| [`biodivine-lib-io-bma`](https://github.com/sybila/biodivine-lib-io-bma) | the BMA model format (JSON and XML): the `biodivine-lib-io-bma` crate, plus its thin PyO3 wrapper crate |
 | [`biodivine-py`](https://github.com/sybila/biodivine-py) | the Python bindings of every library: the `biodivine-sys` native extension and the `biodivine` package |
 | [`biodivine-book`](biodivine-book) | the Biodivine book: tutorials for every library, with runnable examples in Rust and Python |
 
