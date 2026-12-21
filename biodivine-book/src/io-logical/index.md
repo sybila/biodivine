@@ -48,4 +48,6 @@ bnet
 booleannet
 tabular-qual
 ginsim
+maboss
+sbml-qual
 ```

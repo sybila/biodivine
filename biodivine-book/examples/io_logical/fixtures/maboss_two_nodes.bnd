@@ -1,0 +1,3 @@
+// A two-node network: `x` is driven by its rates only, `y` follows `x` through them.
+node x { logic = 0; rate_up = $k; rate_down = $k; }
+node y { logic = x; rate_up = @logic ? 1 : 0; rate_down = @logic ? 0 : 1; }

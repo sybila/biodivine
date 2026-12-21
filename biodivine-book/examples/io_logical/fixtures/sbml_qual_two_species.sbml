@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sbml xmlns="http://www.sbml.org/sbml/level3/version1/core" level="3" version="1"
+      xmlns:qual="http://www.sbml.org/sbml/level3/version1/qual/version1" qual:required="true">
+  <model>
+    <listOfCompartments><compartment id="cell" constant="true"/></listOfCompartments>
+    <qual:listOfQualitativeSpecies>
+      <qual:qualitativeSpecies qual:id="target" qual:compartment="cell" qual:maxLevel="2"
+                               qual:constant="false">
+        <notes><body xmlns="http://www.w3.org/1999/xhtml">The regulated species.</body></notes>
+      </qual:qualitativeSpecies>
+      <qual:qualitativeSpecies qual:id="signal" qual:compartment="cell" qual:maxLevel="1"
+                               qual:constant="false"/>
+    </qual:listOfQualitativeSpecies>
+    <qual:listOfTransitions>
+      <qual:transition>
+        <qual:listOfInputs>
+          <qual:input qual:qualitativeSpecies="signal" qual:transitionEffect="none"
+                      qual:sign="positive"/>
+        </qual:listOfInputs>
+        <qual:listOfOutputs>
+          <qual:output qual:qualitativeSpecies="target"
+                       qual:transitionEffect="assignmentLevel"/>
+        </qual:listOfOutputs>
+        <qual:listOfFunctionTerms>
+          <qual:defaultTerm qual:resultLevel="0"/>
+          <qual:functionTerm qual:resultLevel="1">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <apply><eq/><ci>signal</ci><cn type="integer">0</cn></apply>
+            </math>
+          </qual:functionTerm>
+          <qual:functionTerm qual:resultLevel="2">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <apply><eq/><ci>signal</ci><cn type="integer">1</cn></apply>
+            </math>
+          </qual:functionTerm>
+        </qual:listOfFunctionTerms>
+      </qual:transition>
+    </qual:listOfTransitions>
+  </model>
+</sbml>

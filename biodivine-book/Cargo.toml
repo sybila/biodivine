@@ -46,6 +46,11 @@ biodivine-lib-io-booleannet = { path = "../biodivine-lib-io-logical/crates/io-bo
 biodivine-lib-io-tabular-qual = { path = "../biodivine-lib-io-logical/crates/io-tabular-qual" }
 # release: switch to a version
 biodivine-lib-io-ginsim = { path = "../biodivine-lib-io-logical/crates/io-ginsim" }
+# release: switch to a version
+biodivine-lib-io-maboss = { path = "../biodivine-lib-io-logical/crates/io-maboss" }
+# The expression parser of the shared crate, for the example that edits a rate expression.
+# release: switch to a version
+biodivine-lib-io-core = { path = "../biodivine-lib-io-logical/crates/io-core" }
 
 # SBML's crates.io dependency must resolve to the XML DOM checkout used by the examples, and so
 # must the XML DOM dependency of the model I/O libraries' `sbml` and `ginsim` features.
@@ -234,5 +239,29 @@ harness = false
 [[example]]
 name = "io_logical_ginsim_two_edges"
 path = "examples/io_logical/ginsim_two_edges.rs"
+test = true
+harness = false
+
+[[example]]
+name = "io_logical_maboss_rates"
+path = "examples/io_logical/maboss_rates.rs"
+test = true
+harness = false
+
+[[example]]
+name = "io_logical_maboss_traps"
+path = "examples/io_logical/maboss_traps.rs"
+test = true
+harness = false
+
+[[example]]
+name = "io_logical_sbml_qual_round_trip"
+path = "examples/io_logical/sbml_qual_round_trip.rs"
+test = true
+harness = false
+
+[[example]]
+name = "io_logical_sbml_qual_logic"
+path = "examples/io_logical/sbml_qual_logic.rs"
 test = true
 harness = false
