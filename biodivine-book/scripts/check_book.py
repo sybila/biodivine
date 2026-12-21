@@ -91,6 +91,7 @@ CHAPTERS = {
     "io-logical/maboss.md": "The MaBoSS format",
     "io-logical/sbml-qual.md": "The SBML-qual format",
     "io-bma/index.md": "The BMA model format",
+    "io-bma/working-with-models.md": "Working with BMA models",
 }
 
 #: Maximum number of characters on a line of an included example, and of a rendered code line.

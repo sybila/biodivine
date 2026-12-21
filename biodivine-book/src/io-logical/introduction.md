@@ -346,8 +346,8 @@ reported.
 ::::
 
 The same statement holds for the BMA format itself, which describes the dynamics as a function
-table that moves a multi-valued variable by one level per step; the chapter on BMA says where that
-matters.
+table that moves a multi-valued variable by one level per step; {ref}`bma-chapter` says where
+that matters.
 
 ## Limitations
 

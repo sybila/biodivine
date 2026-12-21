@@ -18,3 +18,7 @@ BMA describes the dynamics as a function table rather than as Boolean expression
 variable is a list of input patterns with the levels they select, and the encoding moves a
 multi-valued variable by one level per step. Both properties shape what a conversion between BMA
 and another format can preserve, and the chapters say where they matter.
+```{toctree}
+:maxdepth: 1
+working-with-models
+```
