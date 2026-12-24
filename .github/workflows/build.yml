@@ -32,7 +32,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        repository: [biodivine-lib-xml-dom, biodivine-lib-sbml, biodivine-py]
+        repository: [biodivine-lib-xml-dom, biodivine-lib-sbml, biodivine-lib-bdd, biodivine-py]
     runs-on: ubuntu-latest
     defaults:
       run:

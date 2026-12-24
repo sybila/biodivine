@@ -8,22 +8,23 @@ code, and it does not repeat the API.
 
 ## The workspace layout
 
-The workspace repository pins four submodules and contains the book directly. Each submodule can
+The workspace repository pins five submodules and contains the book directly. Each submodule can
 also be used on its own with dependencies selected by release version or Git revision.
 
 | path | what it is | entry point of its gates |
 | --- | --- | --- |
 | `biodivine-lib-xml-dom` | the XML DOM library and its PyO3 wrapper crate | `make verify` (runs `scripts/verify.sh`) |
 | `biodivine-lib-sbml` | this library and its PyO3 wrapper crate | `make verify` (runs `scripts/verify.sh`) |
+| `biodivine-lib-bdd` | the library of binary decision diagrams, without a PyO3 wrapper crate | `make verify` (lint, build, test, docs, WebAssembly, MSRV) |
 | `biodivine-py` | the `biodivine-sys` native extension and the `biodivine` package | `make verify` (lint, develop, test, docs, MSRV) |
 | `biodivine-sbml-workbench` | the browser application, built with the SBML WebAssembly bindings | `scripts/verify.sh` |
 | `biodivine-book` | this book: no Rust of its own beyond the examples | `make verify` (check, test, book) |
 
 Two rules of the workspace shape everything else:
 
-* **Every library repository holds two crates.** The library itself, which is published, and a `_sys`
-  crate of thin PyO3 wrappers, which is never published. `biodivine-py` links the `_sys` crates of
-  all libraries into one native extension, so that a Rust type has one Python class no matter which
+* **A library with Python bindings holds two crates.** The library itself, which is published, and a
+  `_sys` crate of thin PyO3 wrappers, which is never published. `biodivine-py` links the `_sys` crates
+  of these libraries into one native extension, so that a Rust type has one Python class no matter which
   library's bindings reach it.
 * **The dependencies are not path-based.** In a released state every repository points at the others
   by version or by git revision. The book is the one consumer that always uses the checked-out
@@ -83,8 +84,8 @@ failed, so read the summary line and not only the exit code. The gates, grouped 
 `biodivine-lib-xml-dom` uses nightly Rust for its Miri runs. `biodivine-py` also runs Ruff, the
 Python tests, the Sphinx API reference build, and the minimum Rust version check.
 
-Workspace CI runs Rust formatting, Clippy, and tests for the pinned XML DOM, SBML, and Python
-repositories. Its Workbench job checks the Wasm crate, builds the browser module, runs the
+Workspace CI runs Rust formatting, Clippy, and tests for the pinned XML DOM, SBML, BDD,
+and Python repositories. Its Workbench job checks the Wasm crate, builds the browser module, runs the
 application's unit tests, and checks the production bundle's size. Workbench's own CI also runs
 browser and accessibility tests and builds its release site. The workspace book job runs the
 examples and tests the Python bindings against the checked-out libraries.
